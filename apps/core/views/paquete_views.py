@@ -14,7 +14,7 @@ from django.db.models import Q
 from django.utils import timezone
 from apps.core.models import Paquete
 from apps.core.serializers.paquete_serializer import PaqueteSerializer
-from apps.core.permissions import IsAdminOrEmployee, IsAdmin
+from apps.core.permissions import IsMiamiOrReadOnly
 from services.consolidacion_service import ConsolidacionService
 import logging
 
@@ -30,7 +30,9 @@ class PaqueteViewSet(viewsets.ModelViewSet):
     
     queryset = Paquete.objects.all()
     serializer_class = PaqueteSerializer
-    permission_classes = [permissions.IsAuthenticated, IsAdminOrEmployee]
+    # Lectura para todo el personal (Miami, Holguín y mensajeros); escritura
+    # solo para el personal de Miami o el superusuario.
+    permission_classes = [permissions.IsAuthenticated, IsMiamiOrReadOnly]
     
     def get_queryset(self):
         """Filtra paquetes según estado y búsqueda."""
@@ -54,6 +56,18 @@ class PaqueteViewSet(viewsets.ModelViewSet):
         queryset = queryset.order_by('-fecha_recepcion')
         
         return queryset.select_related('cliente', 'destinatario')
+    
+    def update(self, request, *args, **kwargs):
+        """Bloquea la edición de un paquete ya ENTREGADO: los datos de un
+        envío entregado quedan congelados como constancia (el front ya oculta
+        el botón; esto protege también la API)."""
+        paquete = self.get_object()
+        if paquete.estado == 'entregado':
+            return Response(
+                {'error': (f'El paquete {paquete.codigo_seguimiento} ya está '
+                           'ENTREGADO y no se puede editar.')},
+                status=status.HTTP_409_CONFLICT)
+        return super().update(request, *args, **kwargs)
     
     @action(detail=False, methods=['post'], url_path='consolidar')
     def consolidar(self, request):
@@ -130,6 +144,18 @@ class PaqueteViewSet(viewsets.ModelViewSet):
         if nuevo_estado not in estados_validos:
             return Response(
                 {'error': f'Estado inválido. Opciones: {", ".join(estados_validos.keys())}'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Corrección #9: el paquete solo puede pasar a 'consolidado' o 'en_transito'
+        # si realmente está dentro de un bulto consolidado/en vuelo. Así se evita
+        # que un paquete "se pierda" al no aparecer en ningún bulto.
+        if nuevo_estado in ('consolidado', 'en_transito') and not paquete.en_bulto_activo:
+            return Response(
+                {'error': (
+                    f'El paquete {paquete.codigo_seguimiento} no pertenece a ningún bulto. '
+                    'Primero debe consolidarse en un bulto (pestaña Bultos & Maletines).'
+                )},
                 status=status.HTTP_400_BAD_REQUEST
             )
         

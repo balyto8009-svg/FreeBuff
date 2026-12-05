@@ -16,5 +16,9 @@ urlpatterns = [
     path('clientes-top/', views.reporte_clientes_top, name='clientes_top'),
     path('estados/', views.reporte_estados, name='estados'),
     path('resumen/', views.reporte_general_resumen, name='resumen'),
+    path('series/', views.reporte_series, name='series'),
+    path('resumen/export/', views.reporte_resumen_export, name='resumen_export'),
+    path('resumen/export-gpx/', views.reporte_entregas_gpx, name='resumen_export_gpx'),
+    path('resumen/entregas-repartos/', views.entregas_repartos_json, name='resumen_entregas_repartos'),
 ]
 

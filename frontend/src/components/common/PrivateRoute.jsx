@@ -7,7 +7,6 @@
  * Si el usuario no está autenticado, redirige a /login.
  */
 
-import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { isAuthenticated } from '../../api/apiService';
 

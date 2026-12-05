@@ -30,7 +30,7 @@ const store = configureStore({
         ui: uiReducer,
         usuarios: usuariosReducer,
     },
-    devTools: process.env.NODE_ENV !== 'production',
+    devTools: import.meta.env.DEV,
 });
 
 // ==========================================

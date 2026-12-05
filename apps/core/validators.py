@@ -29,10 +29,10 @@ def validar_nombre_completo(value):
     # Eliminar espacios extra y dividir
     partes = value.strip().split()
     
-    # Verificar que haya al menos 2 palabras
-    if len(partes) < 3:
+    # Verificar que haya al menos 2 palabras (un nombre y UN apellido basta)
+    if len(partes) < 2:
         raise ValidationError(
-            _('Debe ingresar al menos un nombre y dos apellidos. Ejemplo: "Juan Pérez Pérez"'),
+            _('Debe ingresar al menos un nombre y un apellido. Ejemplo: "Juan Pérez"'),
             code='min_words'
         )
     

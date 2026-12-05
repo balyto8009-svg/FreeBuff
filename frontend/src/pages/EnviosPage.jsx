@@ -1,15 +1,16 @@
 // frontend/src/pages/EnviosPage.jsx
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setEnvios, setLoading, setError } from '../store/slices/enviosSlice';
 import { getPaquetes } from '../api/apiService';
+import { formatearLb } from '../utils/peso';
 
 const EnviosPage = () => {
     const dispatch = useDispatch();
     const { envios, loading, error } = useSelector((state) => state.envios);
     const [searchTerm, setSearchTerm] = useState('');
     const [filtroEstado, setFiltroEstado] = useState('todos');
-    const [showModal, setShowModal] = useState(false);
+    const [, setShowModal] = useState(false); // el valor no se lee aun (solo se dispara)
 
     useEffect(() => {
         cargarEnvios();
@@ -58,7 +59,7 @@ const EnviosPage = () => {
             'recibido': '📋 Recibido',
             'consolidado': '📦 Consolidado',
             'en_transito': '✈️ En Tránsito',
-            'en_cuba': '🇨🇺 En Cuba',
+            'en_cuba': '🌴 En Cuba',
             'entregado': '✅ Entregado',
         };
         return labels[estado] || estado;
@@ -126,7 +127,7 @@ const EnviosPage = () => {
                         <option value="recibido">📋 Recibido</option>
                         <option value="consolidado">📦 Consolidado</option>
                         <option value="en_transito">✈️ En Tránsito</option>
-                        <option value="en_cuba">🇨🇺 En Cuba</option>
+                        <option value="en_cuba">🌴 En Cuba</option>
                         <option value="entregado">✅ Entregado</option>
                     </select>
                     <button
@@ -194,7 +195,7 @@ const EnviosPage = () => {
                                     <td style={{ padding: '12px 8px', color: '#666' }}>
                                         {envio.destinatario?.provincia || 'N/A'}
                                     </td>
-                                    <td style={{ padding: '12px 8px' }}>{envio.peso_kg || 0} kg</td>
+                                    <td style={{ padding: '12px 8px' }}>{formatearLb(envio.peso_kg)}</td>
                                     <td style={{ padding: '12px 8px', fontWeight: '500' }}>
                                         ${envio.tarifa || 0}
                                     </td>

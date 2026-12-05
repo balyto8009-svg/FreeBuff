@@ -1,37 +1,42 @@
-# Django y REST Framework
-Django	#==4.2.7
-djangorestframework	#==3.14.0
-djangorestframework-simplejwt	#==5.3.0
-django-cors-headers	#==4.3.0
-django-filter	#==23.3
+# ============================================================
+# Miami305 - Dependencias reales del proyecto
+# Versiones fijadas desde el venv actual (pip freeze).
+# Solo se listan los paquetes que el código importa; el resto
+# son dependencias transitivas que pip resuelve solo.
+# ============================================================
+
+# Núcleo Django
+Django==6.0.7
+djangorestframework==3.17.1
+django-cors-headers==4.9.0
+django-filter==26.1
+python-dotenv==1.2.2
 
 # Base de datos
-psycopg2-binary	#==2.9.9
+psycopg2-binary==2.9.12
 
-# Autenticación y seguridad
-python-dotenv	#==1.0.0
-bcrypt	#==4.0.1
+# PDFs e imágenes (facturas, constancias, marca de agua)
+reportlab==5.0.0
+pillow==12.3.0
 
-# Tareas asíncronas (opcional)
-celery	#==5.3.1
-redis	#==5.0.0
+# Tareas asíncronas (config/celery.py y apps/core/tasks.py)
+celery==5.6.3
+redis==8.1.0
 
-# PDFs y reportes
-reportlab	#==4.0.4
-Pillow	#==12.3.0  # Para manejo de imágenes
+# Despliegue (Render): servidor WSGI y estáticos sin Nginx
+# (`collectstatic` + middleware WhiteNoise en config/settings/production.py)
+gunicorn==23.0.0
+whitenoise==6.11.0
 
-# Documentación API
-drf-yasg	#==1.21.7
+# Cliente HTTP (geocoder del importador, tiles)
+requests==2.34.2
 
-# Testing
-pytest	#==7.4.0
-pytest-django	#==4.5.2
-pytest-cov	#==4.1.0
-factory-boy	#==3.3.0
+# Hasher de contraseñas legacy (por si hay usuarios con hash bcrypt)
+bcrypt==5.0.0
 
-# Utilidades
-python-magic	#==0.4.27  # Para validación de archivos
-django-ckeditor	#==6.7.0  # Para texto enriquecido (opcional)
-
-# Envío de emails
-django-email-verification	#==0.5.0
+# ---- Pruebas (requieren pytest.ini con DJANGO_SETTINGS_MODULE;
+# ---- la suite oficial hoy es: python manage.py test tests)
+pytest==9.1.1
+pytest-django==4.12.0
+pytest-cov==7.1.0
+factory_boy==3.3.3

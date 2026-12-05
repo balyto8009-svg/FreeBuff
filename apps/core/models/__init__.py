@@ -15,6 +15,7 @@ from .envio import Envio
 from .paquete_envio import PaqueteEnvio
 from .factura import Factura
 from .historial import HistorialEstado
+from .tasa_toque import ConfigTasaToque, HistorialTasaToque
 
 __all__ = [
     'Cliente',
@@ -25,5 +26,7 @@ __all__ = [
     'Envio',
     'PaqueteEnvio',
     'Factura',
-    'HistorialEstado'
+    'HistorialEstado',
+    'ConfigTasaToque',
+    'HistorialTasaToque',
 ]

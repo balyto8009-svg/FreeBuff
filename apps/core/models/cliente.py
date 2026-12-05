@@ -45,7 +45,9 @@ class Cliente(models.Model):
     class Meta:
         verbose_name = 'Cliente'
         verbose_name_plural = 'Clientes'
-        ordering = ['-fecha_registro']
+        # Los listados por defecto van en orden alfabético (cliente pidió
+        # ver clientes y destinatarios ordenados de la A a la Z).
+        ordering = ['nombre_completo']
     
     def __str__(self):
         return self.nombre_completo

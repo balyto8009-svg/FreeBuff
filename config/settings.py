@@ -45,7 +45,7 @@ INSTALLED_APPS = [
     
     # Aplicaciones de terceros
     'rest_framework',                # Django REST Framework
-    'rest_framework.authtoken',      # Tokens de autenticaciÃ³n
+    'rest_framework.authtoken',      # Tokens de autenticación
     'corsheaders',                   # CORS para API
     'django_filters',                # Filtros para API
     'rest_framework_simplejwt',  # Agregar
@@ -269,7 +269,7 @@ if os.getenv('EMAIL_HOST_USER'):
     EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
     DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'noreply@miami305.com')
 else:
-    # Si no hay configuraciÃ³n, usar consola (desarrollo)
+    # Si no hay configuración, usar consola (desarrollo)
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
     DEFAULT_FROM_EMAIL = 'noreply@miami305.com'
 
@@ -366,6 +366,7 @@ EMPRESA_INFO = {
     'email': os.getenv('EMPRESA_EMAIL', 'info@miami305.com'),
     'sitio_web': os.getenv('EMPRESA_SITIO_WEB', 'https://www.miami305.com'),
 }
+
 # ============================================
 # CONFIGURACION DE GEOPOSISIÓN
 # ============================================

@@ -1,9 +1,9 @@
 """
 services/__init__.py
-UbicaciÃ³n: Miami305/services/__init__.py
+Ubicación: Miami305/services/__init__.py
 
-DESCRIPCIÃN:
-Este archivo convierte el directorio 'services' en un mÃ³dulo Python vÃ¡lido.
+DESCRIPCIÓN:
+Este archivo convierte el directorio 'services' en un módulo Python válido.
 Permite importar todos los servicios del proyecto desde un solo lugar.
 Exporta las clases principales para facilitar su uso en otras partes del sistema.
 """

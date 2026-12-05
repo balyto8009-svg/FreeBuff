@@ -20,11 +20,13 @@ class ReporteGenerado(models.Model):
         ('ingresos', 'Ingresos'),
         ('clientes_top', 'Top Clientes'),
         ('personalizado', 'Personalizado'),
+        ('resumen', 'Resumen general'),
     ]
     FORMATOS = [
         ('pdf', 'PDF'),
         ('excel', 'Excel'),
         ('csv', 'CSV'),
+        ('gpx', 'GPX (GPS)'),
     ]
 
     usuario = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reportes')

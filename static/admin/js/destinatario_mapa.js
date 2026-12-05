@@ -184,11 +184,42 @@
                 });
                 console.log('✅ Mapa creado');
                 
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '© OpenStreetMap contributors',
-                    maxZoom: 19
-                }).addTo(map);
-                console.log('✅ Capa OpenStreetMap añadida');
+                // TESELAS LOCALES PRIMERO. El endpoint del backend
+                // (/api/tiles/<z>/<x>/<y>.png) sirve la tesela guardada en
+                // frontend/public/tiles y, si no existe, la descarga del
+                // proveedor y la guarda para el uso sin internet.
+                var TILES_BACKEND = '/api/tiles/{z}/{x}/{y}.png';
+                var TILES_ONLINE = 'https://tile.openstreetmap.de/{z}/{x}/{y}.png';
+                var capaTeselas = L.tileLayer(TILES_BACKEND, {
+                    attribution: 'Teselas Miami305 © OpenStreetMap contributors',
+                    maxZoom: 19,
+                    maxNativeZoom: 18
+                });
+                // Respaldo puntual: si el backend no tiene la tesela (404),
+                // se pide al proveedor en línea UNA sola vez por tesela.
+                capaTeselas.on('tileerror', function (e) {
+                    if (!e.tile || e.tile.dataset.respaldo === '1') return;
+                    e.tile.dataset.respaldo = '1';
+                    e.tile.src = L.Util.template(TILES_ONLINE, e.coords);
+                });
+                capaTeselas.addTo(map);
+                console.log('✅ Capa de teselas locales añadida');
+
+                // Zoom actual visible en el mapa del backend
+                var zoomInfo = L.control({ position: 'bottomleft' });
+                zoomInfo.onAdd = function () {
+                    var div = L.DomUtil.create('div', 'leaflet-bar');
+                    div.style.background = '#fff';
+                    div.style.padding = '4px 8px';
+                    div.style.fontSize = '12px';
+                    div.style.borderRadius = '4px';
+                    div.innerHTML = '🔍 Zoom actual: <strong>' + map.getZoom() + '</strong>';
+                    map.on('zoomend', function () {
+                        div.innerHTML = '🔍 Zoom actual: <strong>' + map.getZoom() + '</strong>';
+                    });
+                    return div;
+                };
+                zoomInfo.addTo(map);
                 
                 var customIcon = L.divIcon({
                     className: 'custom-marker',

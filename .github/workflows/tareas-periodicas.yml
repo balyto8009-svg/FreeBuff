@@ -1,0 +1,68 @@
+# Sustituye a Celery Beat en Render Free (no hay workers ni cron).
+# Llama a POST /api/tareas/ejecutar/ del backend, que es idempotente.
+#
+# Secretos necesarios:
+#   APP_BASE_URL      -> https://<servicio>.onrender.com
+#   TAREAS_API_TOKEN  -> el mismo valor que la variable de Render
+name: Tareas periódicas
+
+on:
+  schedule:
+    # Igual que CELERY_BEAT_SCHEDULE (America/New_York -> UTC en horario de
+    # verano): 08:00, 12:00, 16:00 y 20:00 locales.
+    - cron: '0 12,16,20,0 * * *'   # sincronizar tasa elToque
+    - cron: '0 13 * * *'           # notificar combos pendientes (09:00 local)
+  workflow_dispatch:
+    inputs:
+      tarea:
+        description: 'Tarea a ejecutar'
+        required: true
+        default: sincronizar_tasa_toque
+        type: choice
+        options:
+          - sincronizar_tasa_toque
+          - notificar_combos_pendientes
+
+jobs:
+  tasa:
+    if: github.event.schedule == '0 12,16,20,0 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sincronizar tasa elToque
+        env:
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          TAREAS_API_TOKEN: ${{ secrets.TAREAS_API_TOKEN }}
+        run: |
+          curl --fail-with-body -sS -X POST "$APP_BASE_URL/api/tareas/ejecutar/" \
+            -H "X-Tareas-Token: $TAREAS_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"tarea": "sincronizar_tasa_toque"}'
+
+  combos:
+    if: github.event.schedule == '0 13 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notificar combos con productos pendientes
+        env:
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          TAREAS_API_TOKEN: ${{ secrets.TAREAS_API_TOKEN }}
+        run: |
+          curl --fail-with-body -sS -X POST "$APP_BASE_URL/api/tareas/ejecutar/" \
+            -H "X-Tareas-Token: $TAREAS_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"tarea": "notificar_combos_pendientes"}'
+
+  manual:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ejecutar la tarea elegida
+        env:
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          TAREAS_API_TOKEN: ${{ secrets.TAREAS_API_TOKEN }}
+          TAREA: ${{ inputs.tarea }}
+        run: |
+          curl --fail-with-body -sS -X POST "$APP_BASE_URL/api/tareas/ejecutar/" \
+            -H "X-Tareas-Token: $TAREAS_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"tarea\": \"$TAREA\"}"

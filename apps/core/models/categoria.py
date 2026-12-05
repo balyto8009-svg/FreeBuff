@@ -32,6 +32,14 @@ class Categoria(models.Model):
         default=True,
         verbose_name='Activo'
     )
+    # Palabras clave usadas por el importador de facturas para clasificar los
+    # productos en esta categoría. Vacío = se usan las palabras por defecto.
+    palabras_clave = models.JSONField(
+        default=list,
+        blank=True,
+        verbose_name='Palabras clave de clasificación',
+        help_text='Lista de palabras que el importador busca en los artículos para asignarlos a esta categoría.',
+    )
     fecha_actualizacion = models.DateTimeField(
         auto_now=True,
         verbose_name='Última actualización'

@@ -16,10 +16,11 @@ from django.contrib.auth import get_user_model
 from django.db.models import Count, Sum, Q, Avg
 from django.http import JsonResponse
 from django.utils import timezone
-from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.csrf import ensure_csrf_cookie
 
 # Importación corregida: dos puntos para subir un nivel
 from ..models import Cliente, Paquete
+from ..permissions.roles import requiere_rol, ROLES_ADMIN, ROLES_MIAMI, ROLES_TODOS
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
@@ -29,7 +30,9 @@ User = get_user_model()
 # AUTENTICACIÓN
 # ==========================================
 
-@csrf_exempt
+# POST con CSRF obligatorio: el frontend emite la cookie vía GET /api/csrf/
+# antes de autenticarse; anónimos de otros sitios no pueden loguear a nadie.
+@ensure_csrf_cookie  # Garantiza que la cookie csrftoken se emita al iniciar sesión
 def login_view(request):
     """Endpoint para iniciar sesión"""
     if request.method != 'POST':
@@ -64,6 +67,12 @@ def login_view(request):
                     'last_name': user.last_name,
                     'nombre_completo': nombre_completo,
                     'rol': getattr(user, 'rol', 'usuario'),
+                    # El superusuario (admin) desbloquea la importación de facturas
+                    'is_superuser': bool(user.is_superuser),
+                    # Un usuario puede desempeñar VARIOS roles (p. ej. personal
+                    # de Holguín que también actúa como mensajero)
+                    'roles_extra': list(getattr(user, 'roles_extra', None) or []),
+                    'roles': sorted(user.roles_efectivos()) if hasattr(user, 'roles_efectivos') else [getattr(user, 'rol', 'usuario')],
                 },
                 'token': 'dummy-token-' + str(user.id)  # ✅ Siempre devolver token
             })
@@ -84,15 +93,40 @@ def login_view(request):
 
 
 # ==========================================
-# DASHBOARD / ESTADÍSTICAS
+# CSRF
 # ==========================================
 
+@ensure_csrf_cookie
+def csrf_view(request):
+    """
+    Entrega la cookie csrftoken al frontend.
+    Permite auto-sanar sesiones iniciadas antes de activar la protección CSRF
+    (evita el 403 'CSRF Failed: CSRF token missing.') sin necesidad de reloguear.
+    """
+    return JsonResponse({'detalle': 'Cookie CSRF emitida'})
+
+
+# ==========================================
+# DASHBOARD / ESTADÍSTICAS (todo el personal)
+# ==========================================
+
+@requiere_rol(*ROLES_TODOS)
 def stats_view(request):
     """Endpoint para obtener estadísticas del dashboard"""
     try:
         # Obtener totales
         total_clientes = Cliente.objects.count()
         total_envios = Paquete.objects.count()
+
+        # Cantidad de DESTINATARIOS (sustituye a los ingresos en el Panel
+        # Principal; los ingresos quedan como métrica solo para admins)
+        from apps.core.models import Destinatario
+        total_destinatarios = Destinatario.objects.count()
+
+        # Los ingresos solo son visibles para administradores: en el Panel
+        # Principal no se muestran y en Reportes el frontend usa is_admin
+        from apps.core.permissions.roles import es_admin
+        es_administrador = es_admin(request.user) or getattr(request.user, 'is_superuser', False)
         
         # Envíos por estado
         pendientes = Paquete.objects.filter(estado='recibido').count()
@@ -110,14 +144,167 @@ def stats_view(request):
             fecha_recepcion__date__lte=hoy
         ).aggregate(total=Sum('tarifa'))['total'] or 0
         
+        # Corrección #16: ingresos reales de TODOS los paquetes registrados
+        # y bultos activos (consolidados/en vuelo) para el Panel Principal
+        from apps.core.models import Envio
+        ingresos_totales = Paquete.objects.aggregate(
+            total=Sum('tarifa')
+        )['total'] or 0
+        bultos_activos = Envio.objects.filter(
+            estado__in=['consolidado', 'en_curso']
+        ).count()
+
+        # Módulos Remesas y Combos: métricas para las pestañas del Panel
+        # Principal y de Operaciones Destino
+        from apps.remesas.models import Remesa
+        remesas_solicitadas = Remesa.objects.filter(estado='solicitada').count()
+        remesas_por_entregar = Remesa.objects.filter(estado='pagada').count()
+        remesas_entregadas = Remesa.objects.filter(estado='entregada').count()
+        remesas_monto_pendiente = Remesa.objects.filter(
+            estado='pagada').aggregate(t=Sum('monto_usd'))['t'] or 0
+        # Módulo Combos: órdenes por entregar (consolidadas/compradas) y entregadas
+        from apps.combos.models import OrdenCombo
+        combos_por_entregar = OrdenCombo.objects.filter(
+            estado__in=['pagada', 'consolidada', 'entregada_parcial']).count()
+        combos_entregados = OrdenCombo.objects.filter(estado='entregada').count()
+        combos_solicitadas = OrdenCombo.objects.filter(estado='solicitada').count()
+        combos_consolidadas = OrdenCombo.objects.filter(estado='consolidada').count()
+
+        # ENTREGAS: mes en curso vs mismo periodo del mes anterior (mismo
+        # criterio que la comparativa de Estadísticas de Mensajeros: días de
+        # calendario, día 1 → hoy frente a día 1 → mismo día del mes anterior
+        # recortado al último día de ese mes). Paquetes por su fecha de
+        # entrega real; remesas y combos por su fecha_entrega; los
+        # entregados sin fecha no se asignan a ningún periodo.
+        if inicio_mes.month == 1:
+            inicio_anterior = inicio_mes.replace(
+                year=inicio_mes.year - 1, month=12)
+        else:
+            inicio_anterior = inicio_mes.replace(month=inicio_mes.month - 1)
+        if inicio_anterior.month == 12:
+            mes_siguiente = inicio_anterior.replace(
+                year=inicio_anterior.year + 1, month=1)
+        else:
+            mes_siguiente = inicio_anterior.replace(
+                month=inicio_anterior.month + 1)
+        ultimo_dia_anterior = mes_siguiente - timedelta(days=1)
+        fin_anterior = inicio_anterior.replace(
+            day=min(hoy.day, ultimo_dia_anterior.day))
+
+        def _comparativa_entregas(qs_entregados, campo):
+            """Entregados en el mes en curso y en el mismo periodo del mes
+            anterior, con su diferencia y porcentaje (nulo cuando el mes
+            anterior no tuvo entregas en ese periodo). `serie_diaria` es la
+            evolución del mes en curso: un conteo por día de calendario, de
+            la posición 0 (día 1) a la del día de hoy, para el sparkline de
+            las tarjetas del Panel Principal."""
+            def _en_periodo(ini, fin):
+                return qs_entregados.filter(
+                    **{f'{campo}__date__gte': ini,
+                       f'{campo}__date__lte': fin}).count()
+
+            # Un solo GROUP BY por módulo (no un conteo por cada día)
+            por_dia = {
+                fila[f'{campo}__date']: fila['total']
+                for fila in qs_entregados.filter(
+                    **{f'{campo}__date__gte': inicio_mes,
+                       f'{campo}__date__lte': hoy})
+                .values(f'{campo}__date').annotate(total=Count('pk'))
+            }
+            serie_diaria = [
+                por_dia.get(inicio_mes + timedelta(days=i), 0)
+                for i in range(hoy.day)
+            ]
+
+            curso = _en_periodo(inicio_mes, hoy)
+            anterior = _en_periodo(inicio_anterior, fin_anterior)
+            diferencia = curso - anterior
+            return {
+                'mes_curso': curso,
+                'mes_anterior': anterior,
+                'diferencia': diferencia,
+                'porcentaje': (round(diferencia * 100 / anterior, 1)
+                               if anterior else None),
+                'serie_diaria': serie_diaria,
+            }
+
+        comp_paquetes = _comparativa_entregas(
+            Paquete.objects.filter(estado='entregado',
+                                   fecha_entrega_real__isnull=False),
+            'fecha_entrega_real')
+        comp_remesas = _comparativa_entregas(
+            Remesa.objects.filter(estado='entregada',
+                                  fecha_entrega__isnull=False),
+            'fecha_entrega')
+        comp_combos = _comparativa_entregas(
+            OrdenCombo.objects.filter(estado='entregada',
+                                      fecha_entrega__isnull=False),
+            'fecha_entrega')
+        total_curso = (comp_paquetes['mes_curso'] + comp_remesas['mes_curso']
+                       + comp_combos['mes_curso'])
+        total_anterior = (comp_paquetes['mes_anterior']
+                          + comp_remesas['mes_anterior']
+                          + comp_combos['mes_anterior'])
+        diferencia_total = total_curso - total_anterior
+        comp_total = {
+            'mes_curso': total_curso,
+            'mes_anterior': total_anterior,
+            'diferencia': diferencia_total,
+            'porcentaje': (round(diferencia_total * 100 / total_anterior, 1)
+                           if total_anterior else None),
+            'serie_diaria': [
+                comp_paquetes['serie_diaria'][i]
+                + comp_remesas['serie_diaria'][i]
+                + comp_combos['serie_diaria'][i]
+                for i in range(hoy.day)
+            ],
+        }
+
         return JsonResponse({
             'total_clientes': total_clientes,
             'total_envios': total_envios,
+            # Claves usadas por el Dashboard del frontend
+            'paquetes_recibidos': pendientes,
+            'recibidos': pendientes,
+            'recibido': pendientes,
             'pendientes': pendientes,
+            'paquetes_consolidados': consolidados,
             'consolidados': consolidados,
+            'consolidado': consolidados,
+            'paquetes_en_transito': en_transito,
             'en_transito': en_transito,
+            'paquetes_en_cuba': en_cuba,
             'en_cuba': en_cuba,
+            'paquetes_entregados': entregados,
             'entregados': entregados,
+            'entregado': entregados,
+            'bultos_activos': bultos_activos,
+            # Módulos Remesas y Combos (pestañas del Panel)
+            'remesas_solicitadas': remesas_solicitadas,
+            'remesas_por_entregar': remesas_por_entregar,
+            'remesas_entregadas': remesas_entregadas,
+            'remesas_monto_pendiente': float(remesas_monto_pendiente),
+            'combos_por_entregar': combos_por_entregar,
+            'combos_entregados': combos_entregados,
+            'combos_solicitadas': combos_solicitadas,
+            'combos_consolidadas': combos_consolidadas,
+            # Entregas del mes en curso vs mismo periodo del mes anterior
+            'comparativa_entregas': {
+                'mes_curso': inicio_mes.isoformat()[:7],
+                'mes_anterior': inicio_anterior.isoformat()[:7],
+                'fin_periodo_anterior': fin_anterior.isoformat(),
+                'paquetes': comp_paquetes,
+                'remesas': comp_remesas,
+                'combos': comp_combos,
+                'total': comp_total,
+            },
+            # Panel Principal: destinatarios en lugar de ingresos
+            'total_destinatarios': total_destinatarios,
+            'destinatarios': total_destinatarios,
+            # Ingresos: solo consumo administrativo (reportes)
+            'ingresos_visibles': es_administrador,
+            'is_admin': es_administrador,
+            'ingresos_totales': float(ingresos_totales),
             'ingresos_mes': float(ingresos_mes),
         })
         
@@ -128,6 +315,7 @@ def stats_view(request):
         }, status=500)
 
 
+@requiere_rol(*ROLES_TODOS)
 def envios_list_view(request):
     """Endpoint para listar envíos con filtros"""
     try:
@@ -173,9 +361,11 @@ def envios_list_view(request):
                     'nombre_completo': paquete.destinatario.nombre_completo,
                     'provincia': paquete.destinatario.get_provincia_display(),
                 } if paquete.destinatario else None,
-                'peso_kg': float(paquete.peso_kg),
+                'peso_kg': float(paquete.peso_total_kg or 0),
+                'peso_total_kg': float(paquete.peso_total_kg or 0),
                 'tarifa': float(paquete.tarifa),
                 'estado': paquete.estado,
+                'estado_display': paquete.get_estado_display(),
                 'fecha_recepcion': paquete.fecha_recepcion.isoformat(),
                 'fecha_entrega_real': paquete.fecha_entrega_real.isoformat() if paquete.fecha_entrega_real else None,
             })
@@ -195,9 +385,10 @@ def envios_list_view(request):
 
 
 # ==========================================
-# TRACKING (Público)
+# TRACKING (legacy interno; el público vive en /api/tracking/publico/)
 # ==========================================
 
+@requiere_rol(*ROLES_TODOS)
 def tracking_view(request, codigo):
     """Endpoint público para tracking de envíos"""
     try:
@@ -215,7 +406,7 @@ def tracking_view(request, codigo):
                 'provincia': paquete.destinatario.get_provincia_display(),
                 'municipio': paquete.destinatario.get_municipio_display(),
             } if paquete.destinatario else None,
-            'peso_kg': float(paquete.peso_kg),
+            'peso_kg': float(paquete.peso_total_kg or 0),
             'tarifa': float(paquete.tarifa),
             'estado': paquete.estado,
             'fecha_recepcion': paquete.fecha_recepcion.isoformat(),
@@ -244,8 +435,9 @@ def tracking_view(request, codigo):
 # CLIENTES
 # ==========================================
 
+@requiere_rol(*ROLES_TODOS)
 def clientes_list_view(request):
-    """Endpoint para listar clientes"""
+    """Endpoint para listar clientes (GET: todo el personal)"""
     try:
         search = request.GET.get('search', '')
         
@@ -258,7 +450,8 @@ def clientes_list_view(request):
                 Q(telefono__icontains=search)
             )
         
-        queryset = queryset.order_by('+fecha_registro')
+        # Orden alfabético por nombre (también filtra el listado inicial)
+        queryset = queryset.order_by('nombre_completo')
         
         data = []
         for cliente in queryset:
@@ -268,7 +461,6 @@ def clientes_list_view(request):
                 'email': cliente.email,
                 'telefono': cliente.telefono,
                 'domicilio': cliente.domicilio,
-                'drive_license': cliente.drive_license,
                 'fecha_registro': cliente.fecha_registro.isoformat(),
                 'activo': cliente.activo,
             })
@@ -285,7 +477,7 @@ def clientes_list_view(request):
         }, status=500)
 
 
-@csrf_exempt
+@requiere_rol(*ROLES_MIAMI)  # Miami (admin/supervisor/empleado) crea clientes; Holguín no
 def cliente_create_view(request):
     """Endpoint para crear un cliente"""
     if request.method != 'POST':
@@ -299,7 +491,6 @@ def cliente_create_view(request):
             email=data.get('email', ''),
             telefono=data.get('telefono', ''),
             domicilio=data.get('domicilio', ''),
-            drive_license=data.get('drive_license', ''),
         )
         
         return JsonResponse({
@@ -308,7 +499,6 @@ def cliente_create_view(request):
             'email': cliente.email,
             'telefono': cliente.telefono,
             'domicilio': cliente.domicilio,
-            'drive_license': cliente.drive_license,
             'fecha_registro': cliente.fecha_registro.isoformat(),
         }, status=201)
         
@@ -319,7 +509,7 @@ def cliente_create_view(request):
         }, status=500)
 
 
-@csrf_exempt
+@requiere_rol(*ROLES_ADMIN)  # Solo admin/supervisor elimina clientes
 def cliente_delete_view(request, id):
     """Endpoint para eliminar un cliente"""
     if request.method != 'DELETE':
@@ -341,10 +531,46 @@ def cliente_delete_view(request, id):
         }, status=500)
 
 
+@requiere_rol(*ROLES_MIAMI)  # Miami (admin/supervisor/empleado) edita clientes
+def cliente_update_view(request, id):
+    """Endpoint para editar un cliente (PUT/PATCH)"""
+    if request.method not in ('PUT', 'PATCH'):
+        return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+    try:
+        cliente = Cliente.objects.get(id=id)
+    except Cliente.DoesNotExist:
+        return JsonResponse({'error': 'Cliente no encontrado'}, status=404)
+
+    try:
+        data = json.loads(request.body or b'{}')
+        for campo in ('nombre_completo', 'email', 'telefono', 'domicilio'):
+            if campo in data:
+                setattr(cliente, campo, data[campo])
+        if 'activo' in data:
+            cliente.activo = bool(data['activo'])
+        cliente.full_clean()
+        cliente.save()
+
+        return JsonResponse({
+            'id': cliente.id,
+            'nombre_completo': cliente.nombre_completo,
+            'email': cliente.email,
+            'telefono': cliente.telefono,
+            'domicilio': cliente.domicilio,
+            'activo': cliente.activo,
+            'fecha_registro': cliente.fecha_registro.isoformat(),
+        })
+    except Exception as e:
+        logger.error(f"Error en cliente_update: {e}")
+        return JsonResponse({'error': str(e)}, status=400)
+
+
 # ==========================================
-# REPORTES
+# REPORTES (lectura: todo el personal; los financieros viven en /api/reports/)
 # ==========================================
 
+@requiere_rol(*ROLES_TODOS)
 def reportes_generales_view(request):
     """Endpoint para obtener estadísticas generales"""
     try:
@@ -383,6 +609,7 @@ def reportes_generales_view(request):
         }, status=500)
 
 
+@requiere_rol(*ROLES_TODOS)
 def reportes_envios_por_estado_view(request):
     """Endpoint para obtener envíos agrupados por estado"""
     try:
@@ -416,6 +643,7 @@ def reportes_envios_por_estado_view(request):
         }, status=500)
 
 
+@requiere_rol(*ROLES_TODOS)
 def reportes_envios_por_mes_view(request):
     """Endpoint para obtener envíos agrupados por mes"""
     try:
@@ -460,6 +688,7 @@ def reportes_envios_por_mes_view(request):
         }, status=500)
 
 
+@requiere_rol(*ROLES_TODOS)
 def reportes_clientes_top_view(request):
     """Endpoint para obtener los clientes con más envíos"""
     try:
@@ -488,6 +717,7 @@ def reportes_clientes_top_view(request):
         }, status=500)
 
 
+@requiere_rol(*ROLES_TODOS)
 def reportes_ingresos_view(request):
     """Endpoint para obtener ingresos por período"""
     try:

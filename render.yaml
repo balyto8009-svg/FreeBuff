@@ -1,0 +1,57 @@
+# Blueprint de Render para el backend Django (plan Free).
+#
+# Despliegue: Render -> New -> Blueprint -> elige este repositorio.
+# Los valores marcados con `sync: false` los pides tú en el panel de Render
+# (no se guardan en el repositorio). Ver DESPLIEGUE_SUPABASE.md.
+services:
+  - type: web
+    name: miami305-backend
+    runtime: python
+    plan: free
+    region: ohio
+    branch: main
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python manage.py collectstatic --noinput --settings=config.settings.production
+    # wsgi.py ya carga config.settings.production
+    startCommand: >-
+      gunicorn config.wsgi:application
+      --bind 0.0.0.0:$PORT --workers 2 --timeout 120 --access-logfile -
+    healthCheckPath: /health/
+    autoDeploy: true
+    envVars:
+      # Render usa su versión de Python por defecto. Para fijarla, añade
+      # PYTHON_VERSION con una versión del panel de Render.
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      # Conexión al POOLER de Supabase (IPv4, modo sesión)
+      - key: DB_SSLMODE
+        value: require
+      - key: DB_CONN_MAX_AGE
+        value: '0'
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # Django
+      - key: DJANGO_SECRET_KEY
+        sync: false
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: DJANGO_SITE_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      # Tareas periódicas (cron de GitHub Actions)
+      - key: TAREAS_API_TOKEN
+        sync: false

@@ -1,0 +1,19 @@
+# Sync rules de PowerSync para Miami305.
+#
+# Se cargan en la instancia de PowerSync (Dashboard → Sync Rules) o en el
+# servicio autoalojado. Replican las tablas operativas completas: el volumen
+# actual (decenas de filas) cabe de sobra en el plan Free.
+#
+# NOTA: la app usa un read-model local con nombres ya resueltos
+# (`paquetes`, `clientes`, …). Ver `desktop/powersync/README.md` para el paso
+# pendiente (vistas espejo) antes de activar esto en producción.
+bucket_definitions:
+  operacion_holguin:
+    data:
+      - SELECT * FROM core_paquete
+      - SELECT * FROM core_cliente
+      - SELECT * FROM core_destinatario
+      - SELECT * FROM core_envio
+      - SELECT * FROM core_categoria
+      - SELECT * FROM remesas_remesa
+      - SELECT * FROM combos_ordencombo

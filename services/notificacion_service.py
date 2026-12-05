@@ -134,7 +134,7 @@ class NotificacionService:
         estados_legibles = {
             'recibido': 'Recibido en Miami',
             'consolidado': 'Consolidado en bulto',
-            'en_transito': 'En trÃ¡nsito aéreo',
+            'en_transito': 'En tránsito aéreo',
             'en_cuba': 'Llegó a Cuba',
             'entregado': 'Entregado al destinatario'
         }
@@ -151,7 +151,7 @@ class NotificacionService:
             
             Puedes hacer seguimiento en tiempo real en: {settings.SITE_URL}/seguimiento/{paquete.codigo_seguimiento}
             
-            Â¡Gracias por confiar en Miami305 Envíos!
+            ¡Gracias por confiar en Miami305 Envíos!
             """
             
             send_mail(

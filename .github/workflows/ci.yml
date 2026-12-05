@@ -1,0 +1,99 @@
+# Miami305 - Integración continua
+# (movido desde la raíz del repo: GitHub solo ejecuta workflows en .github/workflows/)
+
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  # Assets del frontend: extensiones corruptas (restos de edición como
+  # .jsxas) y CSS/JS de src/ que nadie importa. Node puro, sin npm install.
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check extensiones corruptas y assets sin referenciar
+        run: node frontend/scripts/check_frontend.mjs
+
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:14
+        env:
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_pass
+          POSTGRES_DB: test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Sin .env en CI: la clave de prueba la inyecta development.py y la BD
+      # viene del servicio Postgres de arriba.
+      - name: Run migrations
+        env:
+          DB_NAME: test_db
+          DB_USER: test_user
+          DB_PASSWORD: test_pass
+          DB_HOST: localhost
+          DB_PORT: 5432
+        run: python manage.py migrate --noinput
+
+      - name: Run tests
+        env:
+          DB_NAME: test_db
+          DB_USER: test_user
+          DB_PASSWORD: test_pass
+          DB_HOST: localhost
+          DB_PORT: 5432
+        run: python manage.py test --verbosity=2
+
+      # Los settings de producción son fail-closed (no arrancan sin
+      # DJANGO_SECRET_KEY/DJANGO_ALLOWED_HOSTS). Con secretos ficticios solo
+      # para CI validamos que importan y pasan el system check: si alguien
+      # rompe production.py, la CI avisa antes del despliegue.
+      - name: Validate production settings
+        env:
+          DJANGO_SECRET_KEY: ci-solo-valida-que-production-importa-9f2Kx7Qw3Lm8Nv5Tz1Ry4Bc6Hd0Jp2Xe
+          DJANGO_ALLOWED_HOSTS: miami305.com
+          DJANGO_SITE_URL: https://miami305.com
+        run: python manage.py check --settings=config.settings.production --deploy
+
+  deploy:
+    needs: [test, frontend]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to production
+        run: |
+          echo "Deploying to production server..."
+          # Aquí irían scripts de deploy (SSH, Docker, etc.)

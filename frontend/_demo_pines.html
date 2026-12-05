@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Demo pines por módulo — Miami305</title>
+<!-- Copia del bloque .pin-modulo de src/index.css (el server de preview no sirve dist/) -->
+<style>
+.pin-modulo { background: transparent !important; border: none; }
+.pin-modulo__gota {
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; line-height: 1;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    color: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(11, 34, 57, 0.45);
+}
+.pin-modulo__gota > span { transform: rotate(45deg); }
+.pin-modulo--paquete .pin-modulo__gota { background: #F2A649; }
+.pin-modulo--remesa .pin-modulo__gota { background: #19B3A6; }
+.pin-modulo--combo .pin-modulo__gota { background: #FF6B57; }
+.pin-modulo--varios .pin-modulo__gota {
+    background: linear-gradient(135deg, #F2A649 0%, #19B3A6 52%, #FF6B57 100%);
+}
+.pin-modulo--sin .pin-modulo__gota { background: #8FA3B0; }
+.pin-modulo--sel .pin-modulo__gota {
+    border-color: #0B2239;
+    box-shadow: 0 0 0 4px rgba(25, 179, 166, 0.35), 0 3px 8px rgba(11, 34, 57, 0.5);
+}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  #mapa { height: 420px; }
+  .pie { padding: 10px 16px; background: #fff; font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+<div class="pie">Demo temporal de los pines por módulo (📦 Paquetes ámbar · 💵 Remesas turquesa · 🎁 Combos coral · gradiente = varios · gris = sin pendientes)</div>
+<script>
+  const map = L.map('mapa').setView([20.8869, -76.2592], 15);
+  L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map);
+
+  const pin = (clase, emoji) => L.divIcon({
+    className: `pin-modulo ${clase}`,
+    html: `<div class="pin-modulo__gota"><span>${emoji}</span></div>`,
+    iconSize: [30, 30], iconAnchor: [15, 36], popupAnchor: [0, -30],
+  });
+
+  const puntos = [
+    [-76.2550, 20.8900, 'pin-modulo--paquete', '📦', 'Solo paquetes'],
+    [-76.2600, 20.8850, 'pin-modulo--remesa', '💵', 'Solo remesas'],
+    [-76.2650, 20.8880, 'pin-modulo--combo', '🎁', 'Solo combos'],
+    [-76.2570, 20.8830, 'pin-modulo--varios', '🎁', 'Paquetes + remesas + combos'],
+    [-76.2520, 20.8860, 'pin-modulo--sin', '📍', 'Sin pendientes'],
+    [-76.2620, 20.8910, 'pin-modulo--paquete pin-modulo--sel', '📦', 'Seleccionado'],
+  ];
+  puntos.forEach(([lng, lat, clase, emoji, texto]) => {
+    L.marker([lat, lng], { icon: pin(clase, emoji) }).addTo(map).bindPopup(texto);
+  });
+</script>
+</body>
+</html>

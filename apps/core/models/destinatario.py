@@ -5,10 +5,19 @@ Ubicación: Miami305/apps/core/models/destinatario.py
 DESCRIPCIÓN:
 Modelo de Destinatario para envíos a Cuba.
 """
+import re
+from decimal import Decimal
+
 from django.db import models
 from django.core.exceptions import ValidationError
 from ..validators import validar_nombre_completo, validar_telefono_cuba
 from .cliente import Cliente
+
+# Caso especial solicitado por el negocio: cuando la dirección contiene
+# «(Recoger Casa De Odalis)» el punto de entrega es fijo (coordenadas y
+# reparto Centro Ciudad).
+RE_DOMICILIO_ODALIS = re.compile(
+    r"contiene\s*\(?\s*recoger\s+casa\s+de\s+odalis\)?", re.I)
 
 
 class Destinatario(models.Model):
@@ -90,6 +99,9 @@ class Destinatario(models.Model):
         ('SAD', 'San Andres'),
         ('LUZ', 'Luz'),
         ('CC', 'Centro Ciudad'),
+        ('CCN', 'Centro Ciudad Norte'),
+        ('CCS', 'Centro Ciudad Sur'),
+        ('PLZ', 'Plaza'),
         ('JD', 'Jose Diaz'),
         ('SSA', 'Salida San Andres'),
         ('EP', 'Edecio Perez'),
@@ -98,6 +110,7 @@ class Destinatario(models.Model):
         ('GUI', 'Guirabo'),
         ('18S', '18 de Septiembre'),
         ('AU', 'Alex Urquiola'),
+        ('GUB', 'Guirabito')
     ]
 
     # ==========================================
@@ -117,7 +130,7 @@ class Destinatario(models.Model):
         max_length=100,
         verbose_name='Nombre completo',
         validators=[validar_nombre_completo],
-        help_text='Debe incluir al menos un nombre y dos apellidos. Ejemplo: "María García García"'
+        help_text='Debe incluir al menos un nombre y un apellido. Ejemplo: "María García"'
     )
     
     ci = models.CharField(
@@ -160,12 +173,15 @@ class Destinatario(models.Model):
     # ==========================================
     # COORDENADAS
     # ==========================================
+    # Sin default: un destinatario sin GPS marcado NO tiene coordenadas
+    # (None). Antes había defaults float (20.88691871) que al instanciar el
+    # modelo por código producían un Decimal con más de 8 decimales y hacían
+    # fallar full_clean(). Todos los consumidores ya manejan None.
     latitud = models.DecimalField(
         max_digits=10,
         decimal_places=8,
         null=True,
         blank=True,
-        default=20.88691871,
         verbose_name='Latitud'
     )
     longitud = models.DecimalField(
@@ -173,7 +189,6 @@ class Destinatario(models.Model):
         decimal_places=8,
         null=True,
         blank=True,
-        default=-76.25923043,
         verbose_name='Longitud'
     )
 
@@ -232,28 +247,34 @@ class Destinatario(models.Model):
 
     def clean(self):
         super().clean()
-        
-        if self.provincia != 'HOL' and self.municipio:
-            raise ValidationError({
-                'municipio': 'El municipio solo puede seleccionarse cuando la provincia es Holguín.'
-            })
-        
+
+        # Auto-consistencia: cambiar provincia o municipio DESACTIVA los
+        # campos que dejan de aplicar (antes daba error y obligaba a
+        # deseleccionarlos a mano).
+        if self.provincia != 'HOL':
+            self.municipio = ''
+            self.reparto = ''
+        elif self.municipio != 'HLG':
+            self.reparto = ''
+
         if self.provincia == 'HOL' and not self.municipio:
             raise ValidationError({
                 'municipio': 'Debe seleccionar un municipio cuando la provincia es Holguín.'
             })
-        
-        if self.municipio and self.municipio != 'HLG' and self.reparto:
-            raise ValidationError({
-                'reparto': 'El reparto solo puede seleccionarse cuando el municipio es Holguín.'
-            })
-        
+
         if self.municipio == 'HLG' and not self.reparto:
             raise ValidationError({
                 'reparto': 'Debe seleccionar un reparto cuando el municipio es Holguín.'
             })
 
     def save(self, *args, **kwargs):
+        # Regla del negocio: «contiene (Recoger Casa De Odalis)» -> punto de
+        # entrega fijo en Centro Ciudad.
+        if RE_DOMICILIO_ODALIS.search(self.domicilio_exacto or ''):
+            self.latitud = Decimal('20.89135161')
+            self.longitud = Decimal('-76.25660374')
+            if self.provincia == 'HOL' and self.municipio == 'HLG':
+                self.reparto = 'CC'
         self.full_clean()
         super().save(*args, **kwargs)
 

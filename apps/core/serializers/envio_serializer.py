@@ -3,7 +3,7 @@ apps/core/serializers/envio_serializer.py
 Ubicación: Miami305/apps/core/serializers/envio_serializer.py
 
 DESCRIPCIÓN:
-Serializador para el modelo Envio (consolidaciÃ³n de paquetes).
+Serializador para el modelo Envio (consolidación de paquetes).
 """
 from rest_framework import serializers
 from apps.core.models import Envio, Paquete, PaqueteEnvio

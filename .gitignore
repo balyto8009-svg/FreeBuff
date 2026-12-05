@@ -1,8 +1,54 @@
-node_modules/
+# ===================== PYTHON =====================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ===================== ENTORNOS VIRTUALES =====================
+venv/
+.venv/
+ocr_venv/
+
+# ===================== CREDENCIALES / VARIABLES DE ENTORNO =====================
 .env
 .env.local
+.env.*.local
+
+# ===================== DJANGO =====================
+media/
+staticfiles/
+*.log
+db.sqlite3
+
+# Estado en runtime del importador de facturas (no el código del paquete)
+importador/revisiones/
+
+# ===================== NODE / FRONTEND =====================
+node_modules/
 dist/
 build/
 .next/
-*.log
+
+# ===================== APP DE ESCRITORIO =====================
+desktop/.env.desktop
+desktop/screenshot.png
+
+# ===================== IDE / SISTEMA OPERATIVO =====================
+.idea/
+.vscode/
 .DS_Store
+Thumbs.db
+
+# ===================== BACKUPS DE BASE DE DATOS (datos personales) =====================
+backups/
+
+# ===================== BACKUPS LOCALES (contienen secretos) =====================
+_backup_purga/
+*.bundle
+_apply.log
+
+# ===================== CACHÉS DE EJECUCIÓN =====================
+importador/cache_geocoder.json

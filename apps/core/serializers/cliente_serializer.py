@@ -1,6 +1,6 @@
 """
 apps/core/serializers/cliente_serializer.py
-UbicaciÃ³n: Miami305/apps/core/serializers/cliente_serializer.py
+Ubicación: Miami305/apps/core/serializers/cliente_serializer.py
 
 DESCRIPCIÓN:
 Serializador específico para el modelo Cliente (sin anidamientos).

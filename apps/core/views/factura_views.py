@@ -7,9 +7,8 @@ Vista para descargar factura en PDF.
 """
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
-from django.contrib.auth.decorators import login_required
-from django.views.decorators.csrf import csrf_exempt
 from apps.core.models import Paquete
+from apps.core.permissions.roles import ROLES_LECTURA_PAQUETES, requiere_rol
 from services.factura_service import FacturaService
 import logging
 import re
@@ -17,9 +16,10 @@ import re
 logger = logging.getLogger(__name__)
 
 
-# ✅ QUITAR @login_required temporalmente para desarrollo
-# @login_required
-@csrf_exempt
+# Solo lectura de paquetes y factura: todo el personal autenticado
+# (Miami + destino); el frontend descarga por link directo con la cookie
+# de sesión, así que el flujo legítimo no se ve afectado.
+@requiere_rol(*ROLES_LECTURA_PAQUETES)
 def descargar_factura(request, paquete_id):
     """
     Descarga la factura de un paquete en PDF.
@@ -59,7 +59,9 @@ def descargar_factura(request, paquete_id):
         # CREAR RESPUESTA
         # ==========================================
         response = HttpResponse(pdf_bytes, content_type='application/pdf')
-        response['Content-Disposition'] = f'attachment; filename="{nombre_archivo}"'
+        # inline: el PDF se MUESTRA en una pestaña del navegador (igual que
+        # las facturas de remesas y combos) en lugar de descargarlo directo.
+        response['Content-Disposition'] = f'inline; filename="{nombre_archivo}"'
         return response
         
     except Exception as e:

@@ -1,0 +1,26 @@
+{
+  "name": "miami305-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Miami305 · Consola de operaciones de escritorio (Electron + SQLite local + PowerSync)",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "screenshot": "npm run build && electron . --screenshot --demo"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

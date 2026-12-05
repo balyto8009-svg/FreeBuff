@@ -10,8 +10,10 @@ class Usuario(AbstractUser):
     
     ROLES = [
         ('admin', 'Administrador'),
-        ('supervisor', 'Supervisor'),
-        ('empleado', 'Empleado'),
+        ('supervisor', 'Supervisor/Gerente'),
+        ('empleado', 'Empleado Miami'),
+        ('holguin', 'Personal Holguín'),
+        ('mensajero', 'Mensajero'),
         ('cliente', 'Cliente'),
     ]
     
@@ -20,6 +22,15 @@ class Usuario(AbstractUser):
         choices=ROLES,
         default='cliente',
         verbose_name='Rol'
+    )
+    # Un usuario puede desempeñar VARIOS roles (p. ej. personal de Holguín
+    # que también actúa como mensajero). El campo 'rol' sigue siendo el rol
+    # principal (compatibilidad y display); los permisos suman todos.
+    roles_extra = models.JSONField(
+        default=list,
+        blank=True,
+        verbose_name='Roles adicionales',
+        help_text='Lista de roles adicionales que desempeña el usuario, ej: ["mensajero"]',
     )
     telefono = models.CharField(
         max_length=20,
@@ -42,3 +53,17 @@ class Usuario(AbstractUser):
     
     def __str__(self):
         return f"{self.username} - {self.get_rol_display()}"
+
+    def roles_efectivos(self):
+        """
+        Conjunto de roles que el usuario desempeña: el principal + los
+        adicionales (roles_extra). Los superusuarios lo hacen todo.
+        """
+        roles = {self.rol}
+        try:
+            for r in (self.roles_extra or []):
+                if r:
+                    roles.add(r)
+        except Exception:
+            pass
+        return roles

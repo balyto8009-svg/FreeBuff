@@ -1,0 +1,384 @@
+1. En la pestaña Destinatarios vinculados a: en la lista de destinatarios vinculados las acciones editar y eliminar se salen
+del marco.
+2. Los clientes no necesariamente tienen que ser de Miami, en la pagina de registro aparece ¨en Miami¨, elimina esto.
+3. Al agregar un destinatario o editarlo solo aparece la provincia Holguin y el municipio Holguin en la lista desplegable, 
+son los que deben salir por defecto pero necesito poder cambiarlos por las provincias activas y si es holguin poder cambiar
+los municipios. El campo Puntos de referencia no debe ser obligatorio.
+4. Necesito que no me salgan las autocompletaciones en los campos.
+5. En el Sidebar cambiar Operaciones Holguin por Operaciones Destino y Recepcion Miami por Gestion de Paquetes.
+6. En la Gestion de Paquetes necesito poder editar los paquetes, tampoco tengo aceso a seleccionarlos para consolidarlos.
+7. En la creacion o edicion de un paquete las categorias del paquete deben ser clicleables o por checkbox.
+8. En la etiqueta elimina ENVÍOS MIAMI - HOLGUÍN, la palabra BULTO:, Cantidad de Paquetes y Cada paquete hereda este código.
+9. El orden de los estados de los paquetes es recivido, consolidado, en transito, en cuba y entregado; cuando se crea el 
+paquete aparece la accion de ponerlo en transito sin antes haber sido consolidado, eso es incorrecto porque puede perderse 
+el paquete al no aparecer en ningun bulto.
+10. Al declarar el transporte y numero de vuelo al confeccionar el bulto me de la opcion de poner La fecha de salida del 
+vuelo y la hora aproximada; al alcanzar esta hora el estado del bulto y paquete debe pasar a en transito automaticamente 
+a no ser que se cancele de forma manual el envio ( ver como ponemos esa opcion en las acciones).
+11. Al ver los detalles en la gestion de los paquetes no me sale ninguna foto, ni la de recepcion del paquete ni la de la 
+entrega cuando este ya se halla entregado. Lo mismo pasa con la recepcion del bulto en holguin, no se muestran las fotos 
+ni del bulto ni de los paquetes.
+12. La paguina de reportes me da este error: Request failed with status code 404.
+13. Al recibir los paquetes en holguin se pondra automaticamente en el sistema una fecha de entrega aproximada de los 
+paquetes dentro de los proximos tres dias.
+14. En la Factura el peso total debajo de los pesos por categorias, y estas agupadas y separadas por coma. En la relacion 
+de articulos crea contenedores por categorias y crea dos columnas para ahorrar espacio y en la frace ¨Gracias por elegirnos 
+como su agencia de envios¨ quita como su agencia de envios.
+15. Crea una paguina para ver la lista de los bultos que estan consolidados y en transito con todos sus detalles; y una 
+pagina de registros.
+16. El panel principal no me esta mostrando los datos reales, y en los ultimos paquetes registrados quiero que me muestres
+todos los paquetes que no han llegado a entregarse.
+17. En los grupos del backend no aparece nada, creo que estos deberian ser los roles, no?
+18. El rastreador de paquetes no da los datos reales ni muestra su estado.
+
+
+
+1. En operaciones Destino quiero una lista de los bultos en transito aereo con la opcion de visualizarlos y cambiarle el 
+estado antes de la lectura o escaneo.
+2. Crea una pagina que visualice el mapa con la capa offline donde aparezcan todos los destinatarios de la base de datos
+con todos sus datos y sus respectivos clientes asociados, que pueda realizar busquedas por destinatarios y clientes.
+3. Que al visualizar los destinatarios en la opcion de ubicacion en el mapa no me abra el navegador, que use el mapa 
+interno, al igual que en las Operaciones Destino la opcion ver en mapa.
+4. El codigo qr que me genera la aplicacion para imprimir y pegar al bulto no es escaneable, no funciona.
+5. Quiero que me rediseñes el frontend con Iconos e imagenes originales, un diseño unico y no como esta ahora que parece 
+un template comun para todas las IA. Busca imagenes e iconos acordes a la mision del proyecto.
+
+
+1. En la pagina del mapa no me muestres la lista de los destinatarios, solo el buscador en forma de boton que me abra 
+una capa para la busqueda. Quiero tambien que sea capaz de trazar rutas por repartos, calcular tiempo de recorrido, 
+mostrar velocidad en tiempo real, mostrar posicion del usuario usando el gps, que pueda ocultar los puntos de los destinatarios,
+en los puntos o gpx de los destinatarios no se muestran los telefonos, corrige eso. Tengo problemas al ver la ubicacion en el 
+mapa de los destinatarios, en la mayoria de las ocaciones no se muestra el punto. En operaciones destino muestra primero la 
+lista de bultos consolidados, luego la lista de los bultos en transito, luego la lectura o escaneo del bulto, con una lista clicleable de 
+bultos listos para escanear(solo el codigo), y por ultimo la clasificacion ordenada de los paquetes. 
+
+23/09
+
+Si el destinatario no tiene telefono 2 que no lo muestre en ninguna vista. En Clasificación Ordenada de Paquetes por Reparto para Entregas
+Rápidas quiero que me muestres solo los datos del destinatario, al cliclear sobre el que se abra una ventanita con los productos 
+desglosados por categoria y la opcion de registrar la entrega con foto. Al estampar la foto con la fecha y hora exacta esta se va del 
+marco de la foto, corrige eso. En el boton para trazar ruta por reparto muestrame solo los repartos y destinatarios de los paquetes por 
+entregar y oculta los demas. En Operacion Destino si no tengo bultos consolidados o en vuelo haz el marco mas pequeño para que no 
+ocupen tanto espacio. Al iniciar sesion el personal de holguin que no se muestre el dashboard y que la paguina principal sea 
+Operaciones Destino, y en la paguina de registros solo se vean las entregas. En las entregas de los registros que se pueda fitrar 
+tambien por Entregado por, y el fitrado por fecha que sea de un rango de fechas (desde - hasta). Crea otra categoria o grupo de Usuarios
+que se llame Mensajeros con acceso solo a Operaciones destino, al mapa y a los registros. Crea otra paguina en la que se refleje
+un resumen de entregas tipo dashboard de los mensajeros para llevar una estadistica de ellos. (mensajeros, cantidad de entregas, 
+entregas por reparto, ruta preferida, etc.)
+
+24/09
+
+En Entregas de los últimos 14 días ponlo a 15 dias y ponle una leyenda, tambien al hacer click sobre el titulo haz un resumen mensual 
+de las entregas por mensajeros desde el dia 1ro al ultimo dia del mes, dia por dia. En el Panel principal cambia los ingresos 
+por la cantidad de destinatarios, los ingresos solo seran visibles para los administradores en los reportes. En la clasificacion 
+ordedena de paquetes por repartos al abrir un 
+destinatario me aparecen dos botones de cerrar (X) y no me aparecen los productos, solo la categoria y el peso. Al imprimir la etiqueta 
+que se nombre con el codigo del bulto. En los bulto y maletines poner una duracion del vuelo estimada en minutos, para cambiar el estado 
+del bulto a en cuba tener en cuenta ese tiempo de vuelo y sumarle 3 horas en aeropuerto y carretera hasta destino Holguin, la entrega 
+estimada será de hasta 2 dias naturales luego de llegado el bulto a Holguin, si es de otra provincia sería de hasta 10 dias. En 
+operaciones holguin al cambiar de transito a en cuba, el bulto se desempaqueta solo, eso es un error, muestrame el listado de bultos 
+en lectura y escaneo y cuando lo seleccione y oprima desembalar y clasificar si pon los paquetes en la clasificacion ordenada. En el 
+mapa de los destinatarios solo pon los puntos de los paquetes pendientes de entrega y oculta los demas, solo muestralos si oprimo 
+mostrar todos los destinatarios. En los registros, entregado por que aparezca una lista de los mensajeros para elegir, al igual 
+que al filtrar por estados, muestra la lista de estados. Los usuarios pueden desempeñar varios roles, por ejemplo, el usuario Jose 
+es del personal de holguin pero tambien se desempeña como mensajero. En las tarifas por provincia el boton editar tarifa cambialo 
+por editar, ya que solo no se edita la tarifa. El personal de holguin puede ver la paguina de gestion de paquetes y solo visualizar 
+los paquetes y visualizar la factura, puede ver la paguina de registros y las estadisticas de los mensajeros. Los mensajeros tambien 
+deberian ver la gestion de paquetes, solo ver al igual que el personal de holguin, y la paguina de estadisticas de los mensajeros. En 
+los registros al ver foto estampada que se habra una ventana dentro de la aplicacion y no una pestaña nueva en el navegador. 
+ 
+25/09
+
+Creame una aplicacion en python para cagar las facturas del formato viejo estampadas en una imagen jpg a la base de datos, si no 
+existen los clientes y destinatarios agregalos y ponles un codigo a cada paquete con el estado en cuba. Extrae los repartos de la 
+factura para su mejor localizacion. Si puedes buscar la direccion en un mapa y obtener unas coordenadas aproximadas mejor. 
+
+La pagina dde importacion de facturas solo sera visible para el superusuario, ponme un boton para seleccionar la carpeta contenedora 
+de las facturas a escanear. Las estadisticcas de los mensajeros solo visible para los mensajeros y el personal de holguin y el 
+superusuaario admin. En las operaciones destino vuelvo a tener problemas con la visualizacion de los productos al seleccionar un 
+destinatario. En el mapa que al seleccionar un destinatario me de la posibilidad de corregir su ubicacion.
+
+En los registros la columna y el filtro ¨entregado por¨ solo sera visible para el personal de holguin y los mensajeros. En 
+el mapa pon la lista de los destinatarios pendientes de entrega debajo del mapa con el boton para editar su ubicacion. En el mapa 
+descarga mas tiles con mas zoom, permite que al visualizarlo online las capas se guarden en la carpeta para utilizarlas offline.
+
+26/09
+
+En los registros, en cambio de estados no muestres el usuario. En clientes y destinatarios coloca una busqueda de destinatarios 
+que muestre el destinatario con su cliente asociado. Gestion de paquetes no carga los datos con los usuarios del personal de 
+holguin y mensajeros. Al iniciar como personal de holguin la pagina que carga al inicio es el dashboard sin datos, debe ser 
+Operaciones Holguin. En los registros muestra los cambios de estados para todos los usuarios. La unidad de medida para todos los 
+pesos va a ser en libras (Lb) no en kilogramos como está. En la confeccion o consolidacion de bultos el peso maximo aproximado 
+va a ser de 70 Lb. Quiero que revises y corrijas los permisos de los grupos y los usuario en el backend. En el resumen mensual 
+de entregas por mensajero quiero lo hagas tipo grafico de cantidad de entregas en vertical diferenciadas por colores por 
+mensajero y los dias en horizontal. En las entregas en los ultimos 15 dias pon el dia debajo de la barra y encima la cantidad 
+de entregas. Al ver los productos del paquete de un destinatario en Operaciones destino poener las categorias y peso en otro 
+formato que los productos.
+
+Cuando te dije esto"Al ver los productos del paquete de un destinatario en Operaciones destino poener las categorias y peso en otro 
+formato que los productos" me referia al diseño. Ejemplo:
+Productos del paquete
+Alimentos - 3 Lb:
+	1 Paquete de arroz
+	2 Queso gouda
+	3 Lata de frijoles
+	
+El zoom del mapa aumentalo a 20 y pon en la leyenda el zoom actual. Al importar una factura quiero que veas si puedes clasificar 
+los productos por palabras clave en las categorias que estamos usando. 
+
+En segimiento de bultos, para los bultos consolidados, en las acciones, que se pueda imprimir el codigo en caso de no haberlo 
+hecho antes. En esta orden "Creame una aplicacion en python para cagar las facturas del formato viejo estampadas en una imagen jpg 
+a la base de datos, si no existen los clientes y destinatarios agregalos y ponles un codigo a cada paquete con el estado en cuba. 
+Extrae los repartos de la factura para su mejor localizacion. Si puedes buscar la direccion en un mapa y obtener unas coordenadas 
+aproximadas mejor." te puse que le pusieras el estado "en Cuba", pero ahora quiero que me des la posibilidad de cambiar el estado 
+a la hora de importar para poder confeccionar los bultos; y para acelerar el proceso quiero que no busques la direccion para 
+obtener las coordenadas, comenta esas ordenes para en un futuro poder utilizarlas.
+
+La hora y fecha estampada en la foto de la entrega que sea parecida a la de la imagen que te adjunto, solo quita el icono, la 
+direccion y las coordenadas. Donde quiera que aparesca un codigo de paquete (PKG-2026-0004) que este se pueda cliclear y muestre 
+los detalles, y en los detalles eormatea la descripcion igual que los productos del paquete, en el destinatario de las 
+operaciones holguin. Al importar factura, en revisar, en productos detectados aparece la categoria paq que ya no se usa, ahora es 
+Miscelaneas, cambiala de cualquier otro archivo que la contenga, al igual que sus referencias; alli tambien falta el segundo 
+telefono en caso de tenerlo.
+
+No me hiciste este cambio "Donde quiera que aparesca un codigo de paquete, por ejemplo:PKG-2026-0004, que este se pueda cliclear y muestre 
+los detalles, y en los detalles formatea la descripcion igual que los productos del paquete". Cambia el estado por defecto del importador 
+de facturas a Recibido en Miami. En el importador no se muestra el destinatario detectado ni el resumen de las facturas escaneadas.
+
+Revisa en los paquetes por entregar, en los productos del paquete hay errores a la hora de agrupar las categorias y aparecen en Sin 
+categoria. Soluciona eso. 
+
+27/09
+
+Ahora existen dos categorias iguales, Miscelaneas y Miscelanea, Unificalas en Miscelaneas. Al importar una factura el importador 
+detecta los productos y lo agrupa por categorias, confirmo e importo, luego al revisar los detalles del paquete en la gestion del 
+paquete no estan clasificados los productos. En el importador no me da la opcion de cambiar la provincia, rellena los apellidos de los 
+destinatarios si no los tiene y rellenalos con la palabra APELLIDO en mayuscula; y rellena el CI si no lo tiene con 10000000000. 
+Necesito que por ahora no me importes los paquetes ni productos, comenta esa parte del codigo hasta que te lo pida, solo necesito 
+importar los clientes y destinatarios con sus respectivos datos para crear la base de datos; si hay facturas que coinciden en 
+clientes y destinatarios solo toma los datos que faltan, no repitas los registros, o sea, comparalas y toma solo la que mas datos 
+aporte. Muestrame  el zoom actual en todos los modales de mapa, verifica el mapa del backend que creo que todavia usa el mapa online y no 
+carga los tiles locales. 
+
+Listo. Este servicio de paqueteria lo voy a llamar Modulo Paquetes, ahora quiero crear otros dos modulos, uno para el envio de 
+remesas y otro para la compra y entrega de Combos de Alimentos. Vamos a trabajar primero con el de remesas que es mas sencillo. 
+Este modulo funciona de la siguiente manera: el cliente hace una llamada o se presenta en la agencia para solicitar la remesa, 
+se llenan los datos si es un nuevo cliente y se deposita la cantidad a enviar, el costo de envio vamos a ponerlo en 15%, con la 
+posiblidad de que el administrador lo cambie, la aplicacion, al confirmarse el pago crea un registro en las Operaciones Holguin, 
+y envia un mensaje y notoficacion a los usuarios de ese grupo y estos proceden a la entrega con foto de evidencia, En este modulo 
+aparecen los clientes y destinatarios que ya tenemos preparados, tendríamos que crear una pagina para la recepción de la solicitud 
+y confirmacion de pago y un servicio de notificaciones web y android.
+
+Vamos a reorganizar el Frontend: 
+El panel principal mostrará unas pestañas para diferenciar los modulos (General, Paquetes, Remesas y Combos), cada una adaptada a sus modulos.
+La pagina Gestion de paquetes ahora será una pestaña de la pagina Gestión, quedaría asi: Pagina Gestion con las pestañas Paquetes, Remesas (pagina Remesas) y Combos, tambien incluiriamos aqui una pestaña para la pagina Importar facturas. 
+La pagina Bultos y Maletines quedaria dentro de la de Gestion de paquetes, ya veremos como organizar eso mas tarde, ponla como un boton por ahora. 
+La pagina Seguimiento de Bultos ahora iría dentro de la pagina Seguimiento como una pestaña, serian tres pestañas igual (Seguimiento de Bultos, Seguimiento de Remesas y Seguimiento de Combos).
+En Operaciones Destino creamos tres pestañas tambien para los Bultos y paquetes, Remesas y Combos.
+El Mapa de destinatarios tendra en cuenta los tres modulos (paquetes, remesas y combos).
+Los registros de igual manera, pero con una pestaña extra de Registro General.
+Las Estadisticas de los mensajeros se mantien igual, solo tomando en cuenta (sumando como entregas) las remesas y los combos.
+Los reportes tendran en cuenta tambien las remesas y los combos, todo en una sola pagina.
+La configuracion aparecerá en la parte superior entre la campana y el nombre del Usuario. En esa paguina aparecera tambien la pagina de los usuarios del personal.
+
+28/09
+
+Vamos a implementar la app de los combos. El patron es casi el mismo, la agencia publica los combos disponibles con fotos y 
+su precio en USD, el cliente se comunica con la agencia para comprar uno de ellos, da los datos (cliente y destinatario)
+, realiza al pago y al confirmarce se crea la orden de entrega que pasa a Operaciones holguin como pendiente de entrega, 
+en holguin se compran los productos, se reflejan sus costos y al tenerlos todos se procede a la entrega con evidencia 
+igual que los paquetes y las remesas. completa las paginas de gestion, seguimientos, operaciones destino, mapas, 
+registros, estadisticas de mensajeros, y reportes. Las remesas y los combos ponlos igual que los paquetes, con el nombre 
+clicleable para ver sus detalles. 
+
+Al generar las facturas no me clasifica los productos importados por categorias, arregla eso. 
+En las Facturas pon hipervinculo al codigo de seguimiento a la pagina de rastreo para ver el estado del paquete. 
+En Gestion al crear un combo poner una foto promocional. 
+Al crear un combo en la composicion del combo poner los productos, cantidad y unidad de medida.
+Luego de que el cliente realice el pago del combo ponerlo en estado pagado, pasarlo a Operaciones Destino, alli aparecerá el combo, al detallarlo poner el listado de los productos y a la derecha una casilla de marcar si esta en almacen, sino poner casilla de compra y el precio de compra, si una de las dos esta marcada poner el producto como listo o una palomita verde, hasta que no se verifiquen como listas todas las casillas de los productos no cambia el estado a Consolidado (comprado). 
+En caso de faltar algun producto y querer realizar la entrega poner en observaciones el producto que falta y cambiar el estado a pendiente parcial o algo acorde, si se entrega completo poner el estado como entregado. 
+La remesas pueden ser en moneda nacional (MN), en Miami se cobran en dólares y se pueden entregar en MN, teniendo en cuenta las tasas de cambio informales de la plataforma elToque, por ejemplo, quieres enviar a un familiar en cuba 100, tienes que pagar 100 mas el % de costos de envio, en cuba se entregan 100 * 720 = 72000 (que es a como esta la compra/venta de dolares en el mercado informal de la plataforma elToque).
+En las estadisticas de los mensajeros el total de entregas suma todas la entregas historicas, en entregas hoy suma las entregas del dia de todos los mensajeros y todos loa modulos (paquetes, remesas y combos), y agrega entrega de paquetes delante de las entregas de remesas. El ranking, las entregas por reparto, de los ultimos 15 dias y el resumen mensula sera de todos los modulos.
+En los registros cambia el titulo de la pagina (Bitácora completa del sistema: cambios de estado de paquetes y entregas realizadas) por (Bitácora completa del sistema: cambios de estados y entregas realizadas)
+Tambien en los registros pon las pestañas cambios de estado y entregas en los modulos Remesas y Combos. En los combos quita la columa precio.
+En los Seguimientos ponle un subtitulo como este: 
+Seguimiento de Bultos
+Bultos consolidados y en tránsito. A la hora de salida declarada, el bulto y sus paquetes pasan a En tránsito automáticamente. 
+acorde a las remesas y Combos.
+En Operaciones Destino Crea una nueva pestaña delante de Bultos y paquetes donde aparezca la Clasificación Ordenada de Entregas por Reparto, y eliminala de la pestaña Bultos y Paquetes.
+En operaciones cambia el titulo (Recepcione los bultos del vuelo, organice las entregas por reparto y registre evidencias con foto estampada.) por Recepcion de Bultos, Remesas y Combos. Entregas por Reparto.
+En el panel Principal, la pestaña General quita paquetes recibidos, en curso y en cuba; cambia Entregados por Paquetes Entregados, adiciona Remesas Entregadas y Combos Entregados. 
+Sumale una grafica comparativa mensual y algun otro dato general, no tomes en cuenta nada que tenga que ver con ganancias o costos.
+En la pestaña Combos del panel principal pon primero Solicitados, Consolidados (comprados), Por Entregar y Entregados.
+Elimina en el Panel Principal cualquier rastro de Paquetes por entregar y en su lugar en la pestaña Paquetes pon los Ultimos Paquetes Recibidos.
+En Clientes y Destinatarios cambia 🔎 Buscar Destinatarios por Destinatarios y mueve ese marco a una nueva pestaña, quedarian dos pestañas; Clientes y Destinatarios. El textbox de buscar cliente y el boton de Registrar Nuevo Cliente irían dentro del marco Clientes de la pestaña Clientes. Coloca un boton igual al de registrar nievo Cliente en Destinatarios pero para Adicionar un destinatario.
+En Gestion pon los encabezados de las Remesas y Combos igual que los paquetes y elimina el % de envio de esa pestaña.
+En los detalles de las Remesas quita el total cobrado, el costo de envio y en los Combos quita el precio.
+En los detalles de los Combos pon los productos en una lista como en los productos de los paquetes.
+Creame una lista de productos que se pueden incluir en los combos de alimentos y si no existe en la lista el producto adicionalo al escribirlo en la confeccion de los Combos.
+En los reportes y estadisticas pon un filtro para las estadisticas por dia , semana, mes, año y total. Cambia Total de Envios por Paquetes, luego pon Remesas, Combos, Promedio e Ingresos. Envios por Mes cambialo por alguna grafica comparativa de modulos.
+Quita la verificacion de los dos apellidos obligatorios en los clientes, con un apellido vasta.
+Al crear o editar un destinatario en la lista reparto coloca los repartos en orden alfabetico y al ir escribiendo ve filtrando. 
+Al editar un destinatario y cambiar el municipio o provincia me da error, no se desactiva el reparto o municipio.
+Si la direccion del destinatario dice contiene (Recoger Casa De Odalis) pon las coordenadas en 20.89135161, -76.25660374 y reparto Centro Ciudad-
+Al importar facturas falta el campo Referencia
+
+Adiciona el reparto Plaza a los repartos (PLZ), Centro Ciudad Norte (CCN) y Centro Ciudad Sur (CCS)
+En Clientes y Destinatarios pon la cabecera de la pestaña Clientes igual que la de Destinatarios (Clientes, el boton de Registrar nuevo cliente y la busqueda)
+En Operaciones Destino en entregas por reparto pon todos los modulos (paquetes, remesas y combos) y en Bultos y paquetes pon los paquetes sin entregar igual que en remesas y combos.
+En los registros poner la columna ver foto estampada en las entregas de las pestaña remesas y combos.
+En las facturas pon todos los pesos en libras y me siguen saliendo los productos fuera de categoria, el error debe ser al importarlos y llenar el registro del paquete, revisa eso.
+En clisificacion ordenada de entregas por reparto, al unificar todos los modulos necesito saber de que es cada entrega (Paquete, Remesa, Combo), Identificalas de alguna manera.
+No me esta trabajando la opcion de compra de productos.
+En gestion pon el titulo y botones de las pestañas igual que la de los paquetes, y el boton Bultos y Maletines despues del boton Consolidar en Bulto. Al abrir Bultos y Maletines pon un boton para volver atras. 
+En Seguimiento pon el titulo de las pestañas con el mismo formato de Seguimiento de Bultos 
+Saca las tasas diarias de cambio informal de la plataforma elToque: https://eltoque.com/tasas-de-cambio-cuba
+En configuracion pon una pestaña para agregar palabras clave (para paquetes por categoria, para productos de los combos) y quita el clasificador (prueba).
+
+Que los precios de los productos sea de la unidad de medida, no el total, ejemplo: 30x Huevos a 150 serían 30x150 igual a 4500 total.
+En las tarjetas de los combos pon el Nombre del destinatario.
+En gestion divide la pestaña Bultos y Paquetes en dos pestañas (Bultos, Paquetes), en Paquetes muestra los paquetes por entregar y en Bultos el resto.
+En operaciones detino utiliza la plantilla de Remesas para todo (combos y paquetes).
+
+Vamos  trabajar en Operaciones Distino.
+Las pestañas van en este orden: Entregas por reparto, Paquetes, Remesas, Combos y Bultos. Al lado del nombre aparecerá un contador con los pendientes.
+En las entregas por reparto estan bien identificadas las targetas en dependencia del modulo (Remesas y Combos) pero los paquetes no. (me refiero al color del marco, los iconos y el nombre del modulo).
+En la pestaña combos quita el contenido del combo de la targeta.
+Las paginas remesas y combos estan alineadas, pero la de paquetes no lo esta con estas dos, alineala.
+Pon las targetas en paquetes, remesa y combos con el mismo diseño que Entregas por reparto.
+
+Vamos a cambiar la forma en que se compran los productos del combo de comida. En el modal Entregar Combo los productos del combo ponlos como si fuera una tabla (Productos, Almacen, Compra y Precio), debajo de almacen y compras las casillas de verificacion, solo una seleccionada, si es compra habilitar el precio (por unidad de medida)
+
+Vamos a deshacer lo anterior en el modal Entregar Combo, y vamos a hacerlo en ¨Compra del Combo¨, al oprimir el boton ¨Registrar compra¨. Poner los productos en forma de tabla (Productos, Almacen, Compra y Precio), debajo de almacen y compras las casillas de verificacion, solo una seleccionada, si es compra habilitar el precio (por unidad de medida) en la misma fila. Todas las columnas (ancho) bien optimizadas.
+elimina el calculo ($150.00 × 5 = $750.00).
+
+A partir de ahora todos los cambios de nombres, estados, codigos,etc, tienes que hacerlo en todos los archivos que los contengan para que no hayan incoherencias.
+
+En ¨Gestion¨:
+En la pestaña Paquete quita las casillas de verificacion del codigo y en acciones pon un boton para cancelar o eliminar el paquete.
+En la pestaña Remesas utiliza el mismo formato de pagina que en Paquetes con la busqueda, el filtro y el total; en acciones pon un boton para factura, uno para editar y otro para cancelar.  Los estados cambialos a (Solicitada, Pagada, Por Entregar, Entregada y Cancelada).
+En la pestaña Combos haz lo mismo con el formato, la diferencia va a ser el catalogo de combos encima. En acciones pon un boton para factura, uno para editar el combo (eliminar o adicionar algun producto) y otro para cancelar. Si se edita el combo se identificará como Peronalizado (ejemplo: Familiar Personalizado). En la tabla de ordenes no poner los productos en el nombre del Combo. Los estados cambialos a (Solicitado, Pagado, Por Entregar, Entrega Parcial, Entregado y Cancelado). Si la entrega es parcial permite la toma de dos fotos, una a la entrega parcial y la otra al completar la entrega.
+Pon todos los codigos (Paquetes, Remesas, Combos y Bultos) en todas las partes que aparezcan en azul como en Gestion - Paquetes, clicleables para mostrar los detalles.
+La pagina Confección de Bultos & Maletines (~70 Lb) y la pagina Seguimiento de Bultos vamos a colocarlas como pestañas de Gestion al final.
+La Pagina de Importar Facturas vomos a moverla hacia la configuracion, ya que solo se usará en las pruebas de terreno y luego se eliminará.
+Seguimientos se eliminará ya que el seguimiento de remesas y combos no es necesario y ya se puede ver en los detalles, en gestion y reportes.
+
+En ¨Reportes¨:
+Pon en este orden (Total de Clientes, Total de Destinatarios, Paquetes, Remesas, Combos, Promedio de recepciones o pedidos diarios, Promedio de entregas diarias)
+Graficas de (Ingresos diarios, Ingresos Mensuales, Ingresos Anuales, Total de Ingresos)
+Comparativas (Diario por modulos, Mensual por modulos, Anual por modulos, Total por modulos)
+
+El header de las paginas: (Miami 305 · Gestión de Envíos
+Miami → Holguín
+👤 Personal de la Agencia
+empleado
+Salir) ponlo fijo, que no de scroll.
+
+En ¨Panel Principal¨:
+Pon las targetas en este orden (Clientes, Destinatarios, Paquetes entregados, Remesas entregadas, Combos entregados y Ordenes activas(por entregar))
+Elimina la vista de Bultos Activos.
+
+En ¨Clientes y Destinatarios¨:
+Las filas de los clientes son mas altas que las de los destinatarios, ajustalas al mismo alto que las del destinatario.
+
+Utiliza el Modern UI de esta repo d:\Tesis\Repos Git\ModernUI\ para cambiar el frontend con una ui mas atractiva y elegante, Sorprendeme con el diseño.
+
+Las palabras claves en configuracion no funciona. En la entrega de combos si falta algun producto y se entrega que en observaciones ponga automaticamente ¨Falta por entregar el producto x¨, o sea el producto que no esta marcado ni en almacen ni en compra.
+**
+En cualquier busqueda que al ir escribiendo vaya filtrando. Los clientes y destinatarios ordenalos alfabeticamente.
+Al crear un combo o editarlo reorganiza la Composición del combo (producto, cantidad y unidad) para que queden en una unica fila por producto, si es necesario aumenta el ancho del modal.
+El mapa siempre inicia en zoom 14, al poner ruta por reparto mantenlo en la zoom 16 para todos los repartos.
+En gestion quita el formato negrita en los codigos de combos y resmesas y seguimiento de bultos. Haz lo mismo en registros y ponlos en azul como en paquetes. En el registro general pon los codigos clicleables.
+En gestion boton actualizar en Paquetes, quita % y guardar % en remesas. 
+
+En Estadisticas de Mensajeros el modal de Resumen mensual de entregas por mensajero, quiero que por defecto me salga el mes actual, pero que me de la posibilidad de seleccionar un mes anterior siempre y cuando contenga registros.
+Y en entregas de los ultimos 15 dias poner un boton para seleccionar un dia especifico (con registros) y mostrar las entregas.
+En Gestion, Remeslos regas pon el monto MN ¨216.000 CUP¨ sin la conversion ¨$300.00 → MN¨ y los dolares ¨$500.00¨ ponlos asi ¨500 USD¨.
+
+Al importar una factura si el destinatario existe poner en el mapa de la importacion la ubicacion del destinatario existente en bd.
+
+04/10
+
+Revisa el importador a ver como verifica si un destinatario ya existe en la base de datos y que verifique comparando nombre y direccion, si existe que no importe la factura y me diga que el destinatario existe.
+
+En gestion, remesas si el monto es en USD que sea de color verde y si es en CUP que sea de color carmelita.
+En los registros quiero que me salgan los montos de las remesas igual que en gestion, en USD o CUP y en colores.
+El personal de holguin tiene permiso de visualizacion de Gestion - paquetes, pero fatan las remesas y combos.
+Al confeccionar un bulto mantener en memoria los ultimos datos de Transporte / Aerolínea, No. de Vuelo / Guía Aérea, Fecha de salida del vuelo, Hora Aproximada y Duración estimada del vuelo para el siguiente bulto.
+Los paquetes, remesas y combos con estado entregado no se pueden editar, corrige eso donde sea necesario.
+Al buscar un cliente si no existe en la bd y oprimir el boton para registrarlo que el campo del nombre se autocomplete con el nombre introducido en la busqueda.
+Al registrar una orden, ya sea un paquete, remesa o combo, si el cliente no existe que ahí mismo me de la opcion de registrar un nuevo cliente, de igual manera con el destinatario. Las remesas y combs lo hacen pero quiero que me salga el mismo formulario que en clientes y destinatarios.
+
+09/10
+
+Quita el boton Pegar relacion de articulos (desde factura) del modal Registrar nuevo paquete en la pagina de paquetes.
+
+10/10
+
+Al crearse una nueva orden de combo esta pasa a operaciones destino, pero quiero que aparezca en una nueva pestaña a la derecha de 
+Combos llamada Combos por Comprar que seran los que estan pendientes de compra (el estado sería Pendiente de Compra)(para los 
+mensajeros solo visibles las targetas, sin acceso al boton de compra, solo el personal holguin puede acceder al boton de compra), 
+y en la pestaña Combos los que ya estan marcados como completos y estan pendientes de entrega (estado Pendiente de Entrega) 
+(accesibles para todos). 
+
+En los pendientes de compra en la tarjeta que solo aparezca el boton comprar y al cliclearlo que aparesca el modal de compra 
+(solo el listado de los productos, si estan en almacen, si hay que comprarlos, el precio por unidad de medida, el total de la 
+compra en CUP, no en USD, las notas y los botones Marcar compra Completa y cerrar a la derecha). Las Notas vamos a cambiarlas por 
+Productos Pendientes que mostrará todos los productos del combo que no esten marcados en Almacen o Compra. Pondremos una 
+casilla de verificacion antes del boton Marcar compra Completa que diga Entrega parcial, que sería en el caso de realizar la 
+entrega con productos pendientes. El boton Marcar compra Completa lo cambiaremos por Pasar a Entrega, este se activará si todos 
+los productos estan comprados, en almacen o la casilla de Entrega Parcial activada, y su funcion será de 
+pasar la targeta de Combos por Comprar a Combos; si la casilla de verificacion Entrega parcial esta activa, la targeta pasa a Combos 
+y tambien queda en Combos por Comprar con un codigo heredado del codigo del combo original (Original COM-2026-0009 
+Heredado COM-2026-0009-1) y solo muestra los productos pendientes; tambien pasa a Combos, ya que se va a realizar una entrega 
+parcial del combo, y se activará una notificacion diaria del producto faltante para su compra y entrega.
+
+En la targeta de la pestaña Combos quita el boton de Compra (ya no es necesario, el combo debe estar marcado como comprado) 
+elimina el costo de la compra; en Observaciones pon automaticamente, si la entrega es parcial, los productos faltantes; elimina 
+tambien el boton registrar compra, y el boton Cerrar a la derecha siempre.
+
+En los registros, en las pestañas Paquetes, Remesas y Combos aparezcan las pestañas Entregas primero (defecto) y Cambios 
+de Estado a la derecha (en Paquetes aparece Entregas Holguin, cambialo por Entregas, como en las Remesas y Combos)
+
+En Gestion, para los mensajeros solo se muestra la pestaña Paquetes en solo lectura, quiero que muestres todas las 
+pestañas en solo lectura.
+
+El formato de la hora cambialo por am/pm en todos los views, paginas y modales.
+
+Que las barras de busquedas y filtros (provincia, municipio y reparto) de Revisar en la pagina importar factura sean en orden 
+alfabetico y busquen mientras vaya escribiendo.
+
+19/10
+
+En la pagina Gestion cambia el nombre de la pestaña Combos de Alimentos por Combos
+Elimina de la leyenda del mapa y de los iconos los colores (varios modulos y sin pendientes)
+En Gestion al oprimir el icono de accion Imprimir factura en Remesas y Combos esta me abre una nueva pestaña en el navegador y en 
+los Paquetes me sale directo para descargar, quiero que todas abran en el navegador.
+Que al editar un combo en la gestion el combo que este editando sea el personalizado, los demas se quedan como son originalmente
+En las observaciones de entrega de combos en operaciones destino si faltan productos en vez de poner esto(Falta por entregar el producto Lata de Embutido; Falta por entregar el producto Atún en lata)
+pon esto:
+(Productos pendientes:	6 x Lata de Embutido
+						6 x Atún en lata )
+					   
+25/10
+
+Quita de las facturas de las remesas el Monto a enviar, el Costo de envío, el Total cobrado en la agencia y cualquier 
+referencia de elToque (tasa elToque 720.00); en las facturas de los paquete quita la Tarifa; y en la de los combos quita el Precio, 
+el Costo de la compra y el Precio del combo.
+					   
+Cambia el modal de la entrega parcial de los combos; pon el listado de los productos a entregar y debajo el listado de los productos 
+pendientes, y quita estos de las observacione de la entrega
+
+En el mapa lo que quería era quitar Varios modulos y Sin Pendientes de la leyenda, no el color de las remesas en el mapa.
+ 
+En las facturas de las remesas debajo de Envio de dinero coloca la cantidad a entregar en dependencia de la moneda.
+	
+
+01/11
+
+Todo perfecto, pero para poner en produccion mi proyecto necesito alojar el backend, la base de datos y el frontend en la nube, y 
+vivo en cuba y se me hace dificil por las restricciones y la forma de pago, por eso decidí crear una aplicacion de escritorio (pc) 
+y una para android, que trabajen con la base de datos alojada en Supabase (base de datos en la nube) + PowerSync 
+(sincronización offline) para trabajar online y offline en caso de problemas con la conexion + un SDK de mapas gratuito. Como podría
+crear ambas aplicaciones sin tener que volver a reacer el proyecto, o sea, usar todo lo hecho hasta ahora. Dame sugerencias...  
+					   

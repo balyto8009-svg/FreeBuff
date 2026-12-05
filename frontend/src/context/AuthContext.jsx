@@ -7,13 +7,85 @@
  * Proporciona estado y funciones de autenticación a toda la aplicación.
  */
 
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import { createContext, useState, useContext, useEffect } from 'react';
 import { login as apiLogin, logout as apiLogout, getCurrentUser, isAuthenticated } from '../api/apiService';
 
 // ==========================================
 // CREAR CONTEXT
 // ==========================================
 const AuthContext = createContext(null);
+
+// ==========================================
+// ROLES Y PERMISOS (fuente única para toda la UI)
+// ==========================================
+export const ROLES = {
+    ADMIN: 'admin',
+    SUPERVISOR: 'supervisor',
+    EMPLEADO: 'empleado',      // Personal de Miami
+    HOLGUIN: 'holguin',        // Personal de la sede Holguín
+    MENSAJERO: 'mensajero',    // Entregas en la calle (solo Operaciones Destino, Mapa y Registros)
+};
+
+// Un usuario puede desempeñar VARIOS roles (p. ej. personal de Holguín que
+// también actúa como mensajero): el backend envía 'roles' (lista completa)
+// y 'roles_extra' (adicionales); los permisos suman todos.
+export const rolesDe = (user) => {
+    const lista = Array.isArray(user?.roles) && user.roles.length
+        ? user.roles
+        : [user?.rol, ...(user?.roles_extra || [])].filter(Boolean);
+    return new Set(lista);
+};
+
+const esAdmin = (user) => rolesDe(user).has('admin') || rolesDe(user).has('supervisor');
+const esMiami = (user) => rolesDe(user).has('admin') || rolesDe(user).has('supervisor') || rolesDe(user).has('empleado');
+const esHolguin = (user) => rolesDe(user).has('holguin');
+const esMensajero = (user) => rolesDe(user).has('mensajero');
+
+// Matriz de permisos que consume el resto de la interfaz
+export const permisosDe = (user) => ({
+    esAdmin: esAdmin(user),
+    esMiami: esMiami(user),
+    esHolguin: esHolguin(user),
+    esMensajero: esMensajero(user),
+    // El superusuario (admin) tiene acceso total, incluida la importación
+    esSuperusuario: !!user?.is_superuser,
+    // Categorías y tarifas (configuración): solo admin/supervisor
+    gestionarConfiguracion: esAdmin(user),
+    // Usuarios del personal: solo admin/supervisor
+    gestionarUsuarios: esAdmin(user),
+    // Clientes: crear/editar = Miami; eliminar = admin
+    crearClientes: esMiami(user),
+    editarClientes: esMiami(user),
+    eliminarClientes: esAdmin(user),
+    // Destinatarios: crear = Miami; editar = todo el personal operativo; eliminar = admin
+    crearDestinatarios: esMiami(user),
+    editarDestinatarios: esMiami(user) || esHolguin(user) || esMensajero(user),
+    eliminarDestinatarios: esAdmin(user),
+    // Operaciones
+    recibirPaquetes: esMiami(user),          // Gestión de Paquetes
+    verPaquetes: esMiami(user) || esHolguin(user) || esMensajero(user), // Gestión de Paquetes en SOLO LECTURA
+    // Remesas y Combos: Miami opera; Holguín CONSULTA (solo lectura) para
+    // saber qué hay que entregar y en qué estado van
+    verRemesas: esMiami(user) || esHolguin(user) || esMensajero(user),
+    verCombos: esMiami(user) || esHolguin(user) || esMensajero(user),
+    confeccionarBultos: esMiami(user),       // Bultos (operar: confeccionar/salida/cancelar)
+    // Pestañas de Bultos en Gestión: Holguín no las ve; el mensajero las ve
+    // en SOLO LECTURA (las acciones siguen gated por confeccionarBultos)
+    verBultos: esMiami(user) || esMensajero(user),
+    importarFacturas: esMiami(user),         // Importador de facturas escaneadas
+    operarHolguin: esHolguin(user) || esMensajero(user) || esAdmin(user), // Operaciones Destino
+    // Seguimiento de Bultos y Registros: todo el personal (#15)
+    verSeguimiento: esMiami(user) || esHolguin(user) || esMensajero(user),
+    verRegistros: esMiami(user) || esHolguin(user) || esMensajero(user),
+    // Mapa de Destinatarios (capa offline): todo el personal
+    verMapaDestinatarios: esMiami(user) || esHolguin(user) || esMensajero(user),
+    // Estadísticas de mensajeros: mensajeros, personal de destino y superusuario
+    verEstadisticasMensajeros: !!user?.is_superuser || esHolguin(user) || esMensajero(user),
+    // Columna/filtro "Entregado por" en Registros: solo personal de destino
+    // (holguin y mensajeros) y superusuario
+    verEntregadoPor: esHolguin(user) || esMensajero(user) || !!user?.is_superuser,
+    verReportes: esAdmin(user),
+});
 
 // ==========================================
 // HOOK PERSONALIZADO
@@ -96,6 +168,7 @@ export const AuthProvider = ({ children }) => {
         login,
         logout,
         isAuthenticated: !!user && isAuthenticated(),
+        permisos: permisosDe(user),
     };
 
     return (

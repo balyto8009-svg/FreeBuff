@@ -1,0 +1,554 @@
+================================================================================
+FACTURAS SISTEMA ANTIGUO - MIAMI 305 TRAVEL
+Extraccion de 12 fotos de facturas (11 paquetes; la 7604 tiene 2 hojas)
+Fecha de extraccion: 21/09/2026
+================================================================================
+
+EMPRESA (cabecera comun a todas las facturas)
+MIAMI 305 TRAVEL
+9160 NW 122ND ST, HIALEAH GARDENS, FL 33018
+Ph.: 305-440-5171
+Email: MIAMI305TRAVEL@GMAIL.COM
+
+--------------------------------------------------------------------------------
+RESUMEN (11 facturas / 129 lineas de articulos)
+--------------------------------------------------------------------------------
+Paquete  Fecha        Peso (lbs)   Peso (kg)   Precio USD   Destinatario
+7604     17/09/2026         24.60       11.16       167.20   NEREIDA MEDINA LEYVA
+7605     17/09/2026          3.50        1.59        26.00   MARLENIS JIMENES
+7609     18/09/2026          2.90        1.32        25.30   MILADYS RODRIGUEZ
+7608     18/09/2026          4.90        2.22        34.40   DAIRON
+7614     19/09/2026          6.00        2.72        42.00   MARIA DE LOS ANGELES CONCEPCION MARRERO
+7612     19/09/2026         30.40       13.79       244.63   YALIN O SANCHEZ ROJAS PUPO
+7610     19/09/2026          1.00        0.45        26.00   LUIS ALEXANDER VERDECIA LABRADA
+7602     17/09/2026          1.80        0.82        16.38   YAMILET RIBERON
+7619     19/09/2026          2.40        1.09        19.40   MARIA MERCEDES (PUCHA) ANGULO TAMAYO
+7618     19/09/2026          1.00        0.45        11.00   DANIEL ROLAS POZO
+7607     18/09/2026         10.80        4.90        64.80   FE OSORIO
+--------------------------------------------------------------------------------
+TOTALES                      89.30       40.51       677.11
+--------------------------------------------------------------------------------
+Conversion usada: 1 lb = 0.4536 kg.
+Los textos de los articulos se conservan TAL CUAL (con los errores y el
+espanglish del sistema viejo: ANTIVIOTICO, MERTIOLATO, MERCUROCROMO,
+SKECHER, SOLSITE, TEYPE, GAUZE, AIGUILERA, ROTO RPTO...).
+
+Los datos completos en formato estructurado estan en facturas_extraidas.json
+
+
+================================================================================
+FACTURA 7604 (2 hojas) - IDANIA SALINAS -> NEREIDA MEDINA LEYVA
+================================================================================
+Envio:            12-1
+Paquete No:       7604
+Fecha:            17/09/2026  3:23 PM
+Peso:             24.60 lbs (11.16 kg)
+Tarifa:           Paq.Lbs. 14.6 = $102.20  |  Ali.Lbs. 10 = $ (importe ilegible)
+Precio:           $167.20
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     IDANIA SALINAS
+Telefono:   786-474-0118
+Driver License: (campo presente, sin valor visible)
+
+DESTINATARIO
+Nombre:     NEREIDA MEDINA LEYVA
+Direccion:  MIRAMON # 123 ALTOS ENTRE FREXES Y MARTI
+Reparto:    VISTA ALEGRE
+Municipio:  Holguin   Provincia: Holguin
+Telefonos:  24452473 / 53676511
+
+HOJA 1 - RELACION DE ARTICULOS (9 lineas)
+--------------------------------------------------------------------------------
+ 2 LATAS DE COMIDA PARA GATO
+ 4 PAQ DE REFRESCO GUAMA
+ 1 PAQ DE LECHE EN POLVO GUAMA
+ 3 PAQ CON SOBRES DE TE
+ 2 PAQ DE COMINO EN GRANO BADIA
+ 2 PAQ DE COMINO MOLIDO BADIA
+ 2 BOLSOS GRANDES
+ 1 SHAMPOO LENDREX KILLS LICE
+ 1 POMO DE GUMMY VITE MULTIVITAMIN CON 70 GOMITAS L'IL CRITTERS
+
+HOJA 2 - RELACION DE ARTICULOS (40 lineas)
+--------------------------------------------------------------------------------
+ 1 PERFUME MILESTONE
+ 2 COVER DE TELEFONO
+ 1 AUDIFONO CON CABLE PARA CARGARLO
+ 1 PAQ CON ARETES DORADOS
+ 1 CADENA DORADA
+ 1 ESTUCHE CON COSMETICOS
+ 1 LOTION PURE SEDUCTION
+ 2 PARES DE MEDIAS
+ 2 CALZONCILLOS
+ 1 PAR DE SANDALIAS PLASTICAS
+ 3 LICRAS CORTAS
+ 1 LICRA LARGA
+ 1 JUEGO DE LICRA CORTA Y BLUSA
+ 2 PULOVERES
+ 2 PARES DE SANDALIAS
+ 1 PAR DE TENIS AZULES
+ 1 PAR DE PLATAFORMAS
+ 2 PULOVERES BLANCOS
+ 2 BLUMERES
+ 3 VESTIDOS
+ 1 CARTERA NEGRA
+ 3 GAFAS
+ 1 JUEGO DE LICRA Y BLUSA NEGRAS
+ 3 BLUMERES DE ENCAJE
+ 1 CORPINO
+ 2 AJUSTADORES
+ 1 BLUSA ROSADA
+ 1 MOCHILA NEGRA
+ 1 PAQ CON VELAS
+ 1 PAQ CON ALGODONES
+ 1 CAJA DE CURITAS
+ 1 TRIPLE ANTIBIOTICO
+ 1 POMO DE MULTIWOMEN CON 100 TABLETAS
+ 1 EMULSION DE ESCOCIA DE 6.5 OZ
+ 1 ALCANFOR
+ 1 POMO DE MERTIOLATO
+ 1 POMO DE MERCUROCROMO
+ 1 POMO DE ANAMU & LLANTEN CON 60 CAPSULAS
+ 1 CAJA DE CHICLE EXTRA
+ 1 PAQ DE COMIDA PARA GATO
+
+RELACION POR CATEGORIA (para pegar en el sistema nuevo)
+Alimentos (8 lineas): 2 latas de comida para gato, 4 paq de refresco Guama,
+1 paq de leche en polvo Guama, 3 paq con sobres de te, 2 paq de comino en grano
+Badia, 2 paq de comino molido Badia, 1 caja de chicle Extra, 1 paq de comida
+para gato
+Medicamentos (11 lineas): 1 shampoo Lendrex Kills Lice, 1 pomo de Gummy Vite
+Multivitamin x70 gomitas, 1 caja de curitas, 1 triple antibiotico, 1 pomo de
+Multiwomen x100 tabletas, 1 emulsion de Escocia 6.5 oz, 1 alcanfor, 1 pomo de
+Mertiolato, 1 pomo de Mercurocromo, 1 pomo de Anamu & Llanten x60 capsulas
+Paq / otros (30 lineas): 1 perfume Milestone, 2 cover de telefono, 1 audifono
+con cable para cargarlo, 1 paq con aretes dorados, 1 cadena dorada, 1 estuche
+con cosmeticos, 1 lotion Pure Seduction, 2 pares de medias, 2 calzoncillos,
+1 par de sandalias plasticas, 3 licras cortas, 1 licra larga, 1 juego de licra
+corta y blusa, 2 puloveres, 2 pares de sandalias, 1 par de tenis azules, 1 par
+de plataformas, 2 puloveres blancos, 2 blumeres, 3 vestidos, 1 cartera negra,
+3 gafas, 1 juego de licra y blusa negras, 3 blumeres de encaje, 1 corpino,
+2 ajustadores, 1 blusa rosada, 1 mochila negra, 1 paq con velas, 1 paq con
+algodones, 2 bolsos grandes
+
+
+================================================================================
+FACTURA 7605 - DEYSI ORTIZ -> MARLENIS JIMENES
+================================================================================
+Envio:            12-1
+Paquete No:       7605
+Fecha:            17/09/2026  4:20 PM
+Peso:             3.50 lbs (1.59 kg)
+Tarifa:           All.Lbs: 3.5 = $2
+Precio:           $26.00
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     DEYSI ORTIZ
+Telefono:   786-870-0985
+
+DESTINATARIO
+Nombre:     MARLENIS JIMENES
+Direccion:  MORALES LEMUS # 39 B / 24 Y 22
+Municipio:  Holguin   Provincia: Holguin
+Telefono:   56358124 (unico telefono en la factura)
+
+RELACION DE ARTICULOS (4 lineas)
+--------------------------------------------------------------------------------
+ 2 POMOS DE ADULTS MULTIGUMMIES CON 110 GOMITAS CU CENTRUM
+ 2 POMOS DE VITAMIN C DE 1000 MG CON 200 TABLETAS CU
+ 1 POMO DE VITAMIN E CON 300 SOFTGELS
+ 4 TOLNAFTATE CREAM
+
+Todas las lineas son Medicamentos.
+
+
+================================================================================
+FACTURA 7609 - YURLENIS ROSARIO MUNIZ RODRIGUEZ -> MILADYS RODRIGUEZ
+================================================================================
+Envio:            12-1
+Paquete No:       7609
+Fecha:            18/09/2026  4:44 PM
+Peso:             2.90 lbs (1.32 kg)
+Tarifa:           Paq.Lbs: 2.9 = $20
+Precio:           $25.30
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     YURLENIS ROSARIO MUNIZ RODRIGU... (apellido cortado en el escaneo)
+Direccion:  2820 W 28 TH PLACE, APTO 204, HIALEAH FL 33016
+Telefono:   786-719-0096
+Nacio:      10/17/1986
+
+DESTINATARIO
+Nombre:     MILADYS RODRIGUEZ
+Direccion:  AIGUILERA # 285 / CARDET Y FEFE, TORRES FRENTE AL REGISTRO CIVIL
+Municipio:  Holguin   Provincia: Holguin
+Telefono:   84338017 (unico telefono en la factura)
+
+RELACION DE ARTICULOS (5 lineas)
+--------------------------------------------------------------------------------
+ 2 BLUSAS
+ 1 PAR DE SANDALIAS
+ 1 CARTERA NEGRA
+ 1 POMO DE BALSAMO
+ 1 MOCHILA SKECHER
+
+Paq / otros: 2 blusas, 1 par de sandalias, 1 cartera negra, 1 mochila Skecher
+Medicamentos: 1 pomo de balsamo
+
+
+================================================================================
+FACTURA 7608 - YUNIOR ALDANA -> DAIRON
+================================================================================
+Envio:            12-1
+Paquete No:       7608
+Fecha:            18/09/2026  2:03 PM
+Peso:             4.90 lbs (2.22 kg)
+Tarifa:           Med.Lbs: 4.9 = $29
+Precio:           $34.40
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     YUNIOR ALDANA
+Telefono:   786-461-4891
+
+DESTINATARIO
+Nombre:     DAIRON (la factura no trae apellidos)
+Direccion:  (sin direccion en la factura)
+Municipio:  Holguin   Provincia: Holguin
+Telefono:   50896089
+
+RELACION DE ARTICULOS (5 lineas)
+--------------------------------------------------------------------------------
+ 3 PAK DE ZUKO
+ 2 PAK DE M&M
+ 2 POMO DE RUSH
+ 3 PAK DE BISCOFF
+ 1 PAK DE MONERRIS PLANELLES
+
+Alimentos: 3 pak de Zuko, 2 pak de M&M, 3 pak de Biscoff, 1 pak de Monerris
+Planelles
+Paq / otros: 2 pomo de Rush
+
+
+================================================================================
+FACTURA 7614 - JOSE ANTONIO VECINO RODRIGUEZ -> MARIA DE LOS ANGELES CONCEPCION MARRERO
+================================================================================
+Envio:            12-1
+Paquete No:       7614
+Fecha:            19/09/2026  11:34 AM
+Peso:             6.00 lbs (2.72 kg)
+Tarifa:           Paq.Lbs: 6 = $42 (importe impreso de forma parcial; coincide con
+                  el precio total a $7 la libra)
+Precio:           $42.00
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     JOSE ANTONIO VECINO RODRIGUEZ
+Telefono:   786-508-6541
+
+DESTINATARIO
+Nombre:     MARIA DE LOS ANGELES CONCEPCION MARRERO
+Direccion:  JOSE ANTONIO CARDET # 17 & 8 Y 12, EL LLANO ("CARGET" en el original)
+Reparto:    EL LLANO
+Municipio:  Holguin   Provincia: Holguin
+Telefono:   54423244
+
+RELACION DE ARTICULOS (11 lineas)
+--------------------------------------------------------------------------------
+ 1 PAR DE ZAPATOS
+ 1 SHORT
+ 1 PULLOVER
+ 3 TRIPLE ANTIVIOTICO
+ 3 GORRO DE MEDICO
+ 1 CARTERA
+ 1 BLUSA AMARILLA
+ 1 GARLIC
+ 1 GROUND PAPRIKA
+ 1 BOLSO AZUL
+ 1 BOLSO VERDE
+
+Medicamentos: 3 triple antibiotico
+Alimentos: 1 garlic, 1 ground paprika
+Paq / otros: 1 par de zapatos, 1 short, 1 pullover, 3 gorros de medico,
+1 cartera, 1 blusa amarilla, 1 bolso azul, 1 bolso verde
+
+
+================================================================================
+FACTURA 7612 - DAILIN HERNANDEZ -> YALIN O SANCHEZ ROJAS PUPO
+================================================================================
+Envio:            12-1
+Paquete No:       7612
+Fecha:            19/09/2026  11:18 AM
+Peso:             30.40 lbs (13.79 kg)
+Tarifa:           Paq.Lbs: 18.5 = $129.60  |  All.Lbs: 11.9 = $71
+                  (18.5 + 11.9 = 30.4 lbs, coincide con el peso total)
+Precio:           $244.63
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     DAILIN HERNANDEZ
+Telefono:   786-320-0325
+
+DESTINATARIO
+Nombre:     YALIN O SANCHEZ ROJAS PUPO
+Direccion:  MORALES LEMUS # 131 / ARIAS Y AGRAMONTE
+Municipio:  Holguin   Provincia: Holguin
+Telefono:   24423385
+CI:         87071527535
+
+RELACION DE ARTICULOS (27 lineas)
+--------------------------------------------------------------------------------
+ 1 VENTILADOR
+ 1 OLLA ELECTRICA
+ 3 PAQ DE GALLETAS MARIA
+ PAQUETES DE ATOLE ZUKO
+ 1 MOCHILA
+ 2 CARROS
+ PAQUETES DE RAMEN NOODLE SOUP MARUCHAN
+ 2 PAQ DE SORBETO
+ CARAMELOS
+ 1 BOLSITO CON 6 CARROS
+ 2 MOSQUITEROS AZULES Y 1 MOSQUITERO ROSADO
+ 2 PAQ DE CAFE LA LLAVE
+ 1 PAR DE CHANCLETAS
+ 2 CAJAS DE QUAKER
+ 1 PAQ DE PAMPERS DE BEBE
+ 2 PAQ DE WIPES
+ 1 POMO DE SIMPLY SALINE
+ 1 POMO DE VITAMIN C DE 1000 MG CON 100 TABLETAS
+ 1 CAJA CO GAUZE SPONGES
+ 2 PAQ DE GASITAS DESECHABLES
+ 1 CAJA CON GAUZE PADS
+ 1 SOLSITE WOUND GEL
+ 1 ROLLO DE TEYPE
+ 2 POMOS DE VIOLETA GENCIANA
+ 1 JUEGO DE SHORT Y PULOVER BLANCOS
+ 1 RINONERA ROJA
+ 1 JUEGO DE LICRA LARGA Y BLUSA CORTA NEGRA
+
+NOTA: 3 lineas (PAQUETES DE ATOLE ZUKO, PAQUETES DE RAMEN NOODLE SOUP
+MARUCHAN y CARAMELOS) no llevan cantidad escrita; en el JSON quedan con
+cantidad nula.
+
+Electrodomesticos: 1 ventilador, 1 olla electrica
+Alimentos: 3 paq de galletas Maria, paquetes de atole Zuko, paquetes de ramen
+noodle soup Maruchan, 2 paq de sorbeto, caramelos, 2 paq de cafe La Llave,
+2 cajas de Quaker
+Medicamentos: 1 pomo de Simply Saline, 1 pomo de vitamin C x100 tabletas,
+1 caja con gauze sponges, 2 paq de gasitas desechables, 1 caja con gauze pads,
+1 Solsite wound gel, 1 rollo de teype, 2 pomos de violeta genciana
+Paq / otros: 1 mochila, 2 carros, 1 bolsito con 6 carros, 2 mosquiteros azules
+y 1 mosquitero rosado, 1 par de chancletas, 1 paq de pampers de bebe, 2 paq de
+wipes, 1 juego de short y pulover blancos, 1 rinonera roja, 1 juego de licra
+larga y blusa corta negra
+
+
+================================================================================
+FACTURA 7610 - JAMES BRAYAN FERNANDEZ GARCIA -> LUIS ALEXANDER VERDECIA LABRADA
+================================================================================
+Envio:            12-1
+Paquete No:       7610
+Fecha:            19/09/2026  9:48 AM
+Peso:             1.00 lbs (0.45 kg)
+Tarifa:           All.Lbs: 1 = $1
+Precio:           $26.00
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     JAMES BRAYAN FERNANDEZ GARCIA
+Telefono:   786-343-8565
+
+DESTINATARIO
+Nombre:     LUIS ALEXANDER VERDECIA LABRADA
+Direccion:  CALLE # 9 / 17 Y 19 CASA # 8, LIMPIO RETRETE, BANES
+Reparto:    LIMPIO RETRETE
+Municipio:  Banes (el encabezado solo indica HOLGUIN como provincia)
+Telefono:   54370128
+
+RELACION DE ARTICULOS (4 lineas)
+--------------------------------------------------------------------------------
+ 1 POMO DE POVIDONE IODINE DE 8 OZ
+ 1 TERBINAFINE CREAM 1%
+ 1 CLOTRIMAZOLE CREAM 1%
+ 1 ANTIFUNGAL CREAM MICONAZOLE 2%
+
+Las 4 lineas son Medicamentos.
+
+
+================================================================================
+FACTURA 7602 - JUAN CARLO TELLEZ -> YAMILET RIBERON
+================================================================================
+Envio:            12-1
+Paquete No:       7602
+Fecha:            17/09/2026  9:34 AM
+Peso:             1.80 lbs (0.82 kg)
+Tarifa:           All.Lbs: 1.8 = $10
+Precio:           $16.38
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     JUAN CARLO TELLEZ
+Telefono:   786-738-3521
+
+DESTINATARIO
+Nombre:     YAMILET RIBERON
+Direccion:  EDIFICIO 79 APT 1 HERMANOS, AIGUILERA
+Municipio:  Holguin   Provincia: Holguin
+Telefono:   59102233
+
+RELACION DE ARTICULOS (6 lineas)
+--------------------------------------------------------------------------------
+ 2 POMOS DE ANTACID TUMS
+ 2 VITAMIN C DE 1000 MG CON 10 PACKETS C/U
+ 1 CAJA CON 6 PATCHES DE LIDOCAINE
+ 1 OMEPRAZOLE DE 20 MG CON 14 TABLETAS
+ 1 CAJA CON 48 TABLETAS DE GAS RELIEF
+ 1 CAJA CON 16 SOFTGELS DAYTIME Y 8 SOFTGELS NIGHTTIME COLD & FLU
+
+Las 6 lineas son Medicamentos.
+
+
+================================================================================
+FACTURA 7619 - ALEJANDRO LUIS SALAZAR ANGULO -> MARIA MERCEDES (PUCHA) ANGULO TAMAYO
+================================================================================
+Envio:            12-1
+Paquete No:       7619
+Fecha:            19/09/2026  12:32 PM
+Peso:             2.40 lbs (1.09 kg)
+Tarifa:           All.Lbs: 2.4 = $14
+Precio:           $19.40
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     ALEJANDRO LUIS SALAZAR ANGULO
+Direccion:  5741 West 31st AVE, MIAMI FL 33012
+Telefono:   786-866-7642
+Nacio:      8/25/1985
+
+DESTINATARIO
+Nombre:     MARIA MERCEDES (PUCHA) ANGULO TAMAYO
+Direccion:  RENIBRIC ALMAGUER # 46 / 33 Y 35, VISTA ALEGRE
+Reparto:    VISTA ALEGRE
+Municipio:  Holguin   Provincia: Holguin
+Telefono:   54427274
+
+RELACION DE ARTICULOS (5 lineas)
+--------------------------------------------------------------------------------
+ 3 ARTRI KING CON 100 TABLETAS C/U
+ 1 POMO DE CENTRUM MEN CON 100 TABLETAS
+ 1 ACETAMINOPHEN DE 500 MG CON 100 TABLETAS
+ 1 POMO DE B12 CON 100 TABLETAS
+ 1 PERFUME DOLCE & GABBANA
+
+Medicamentos: 3 Artri King x100, 1 pomo de Centrum Men x100, 1 acetaminophen
+500 mg x100, 1 pomo de B12 x100
+Paq / otros: 1 perfume Dolce & Gabbana
+
+
+================================================================================
+FACTURA 7618 - ALFREDO PUPO OCHOA -> DANIEL ROLAS POZO
+================================================================================
+Envio:            12-1
+Paquete No:       7618
+Fecha:            19/09/2026  12:27 PM
+Peso:             1.00 lbs (0.45 kg)
+Tarifa:           All.Lbs: 1 = $1
+Precio:           $11.00
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     ALFREDO PUPO OCHOA
+Telefono:   305-726-7383
+
+DESTINATARIO
+Nombre:     DANIEL ROLAS POZO
+Direccion:  CALLE AIGUILERA # 12 E/ 36 Y MANUEL ANGULO FERRAN,
+            ROTO RPTO ALEX URQUIOLA
+Municipio:  Holguin   Provincia: Holguin
+Telefono:   55311248
+
+RELACION DE ARTICULOS (2 lineas)
+--------------------------------------------------------------------------------
+ 2 KETOCONAZOLE CREAM 2%
+ 1 JABON DE AZUFRE
+
+Las 2 lineas son Medicamentos.
+
+
+================================================================================
+FACTURA 7607 - GLADIS ALEJANDRA PE LLORENTE -> FE OSORIO
+================================================================================
+Envio:            12-1
+Paquete No:       7607
+Fecha:            18/09/2026  12:34 PM
+Peso:             10.80 lbs (4.90 kg)
+Tarifa:           All.Lbs: 10.8 = $64
+Precio:           $64.80
+Valor Aduanal:    Incluido $
+Servicio:         (Regular)
+
+REMITENTE
+Nombre:     GLADIS ALEJANDRA PE LLORENTE
+Direccion:  9835 SW 42ND ST, MIAMI FL 33165
+Telefono:   786-664-8897
+Nacio:      6/11/1947
+
+DESTINATARIO
+Nombre:     FE OSORIO
+Direccion:  CARRETERA CENTRAL # 137 BAJO / 11 Y CRISTINO NARANJO,
+            CIUDAD JARDIN (FRENTE AL SERVI DE CIUDAD JARDIN)
+Reparto:    CIUDAD JARDIN
+Municipio:  Holguin   Provincia: Holguin
+Telefono:   58823436
+
+RELACION DE ARTICULOS (11 lineas)
+--------------------------------------------------------------------------------
+ 1 POMO DE ASPIRIN CON 36 TABLETAS
+ 1 POMO DE MOTRIN CON 80 TABLETAS
+ 1 ACETAMINOPHEN DE 650 MG CON 100 TABLETAS
+ 1 ACETAMINOPHEN DE 500 MG CON 100 TABLETAS
+ 2 PAQ CON 36 SOBRES DE AVENA
+ 4 PAQ DE LECHE EN POLVO DE 16 OZ GUAMA C/U
+ 1 PAQ DE CAFE LA LLAVE
+ 2 PAQ DE CAFE CUBITA
+ 1 PAQ DE CAFE PILON
+ 1 PAQ DE CAFE LA CARRETA
+ 1 BOLSO ROJO
+
+Medicamentos: 1 pomo de aspirin x36, 1 pomo de Motrin x80, 1 acetaminophen
+650 mg x100, 1 acetaminophen 500 mg x100
+Alimentos: 2 paq con 36 sobres de avena, 4 paq de leche en polvo de 16 oz
+Guama, 1 paq de cafe La Llave, 2 paq de cafe Cubita, 1 paq de cafe Pilon,
+1 paq de cafe La Carreta
+Paq / otros: 1 bolso rojo
+
+
+================================================================================
+DATOS DE DUDOSA LECTURA (revisar contra la foto original)
+================================================================================
+- 7604: importe de la linea Ali.Lbs (alimentos) no legible; nombre del
+  destinatario entre "NEREIDA" y "NERBIDA" (escaneo borroso).
+- 7609: apellido del remitente cortado ("YURLENIS ROSARIO MUNIZ RODRIGU...").
+- 7614: importe de la linea Paq.Lbs impreso de forma parcial; calle "CARGET"
+  (probablemente CARDET).
+- 7612: 3 lineas de articulos sin cantidad escrita.
+- 7608: la factura no trae direccion ni apellidos del destinatario.
+- Todas: la mayoria de los telefonos del destinatario no indican si son fijos
+  o moviles (en 7604 si aparecen los dos).
+- Las fotos se tomaron de facturas impresas del sistema viejo; conviene
+  confirmar los nombres propios y las direcciones antes de cargarlos al
+  sistema nuevo.

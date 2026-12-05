@@ -1,4 +1,48 @@
-/* frontend/src/index.css */
+/* frontend/src/index.css
+   Modern UI — sistema de diseño Miami 305.
+   Estética inspirada en ModernUI (superficies limpias, sombras difusas,
+   radios generosos, transiciones suaves): implementada con CSS custom
+   properties + micro-animaciones.
+*/
+
+:root {
+  /* ===== Tokens del sistema ===== */
+  --mui-bg: #eef2f7;
+  --mui-surface: #ffffff;
+  --mui-surface-2: #f6f8fb;
+  --mui-border: rgba(15, 34, 58, 0.08);
+  --mui-border-strong: rgba(15, 34, 58, 0.14);
+
+  --mui-text: #12293e;
+  --mui-text-2: #51637a;
+  --mui-text-3: #8fa1b3;
+
+  --mui-primary: #1462b0;
+  --mui-primary-strong: #0e4c8c;
+  --mui-primary-soft: rgba(20, 98, 176, 0.1);
+
+  /* Marca Miami 305 */
+  --mui-azul-noche: #0b2239;
+  --mui-azul-puerto: #123b5c;
+  --mui-turquesa: #19b3a6;
+  --mui-coral: #ff6b57;
+  --mui-ambar: #f2a649;
+
+  /* Radios generosos */
+  --mui-radius-sm: 8px;
+  --mui-radius: 12px;
+  --mui-radius-lg: 16px;
+  --mui-radius-xl: 20px;
+
+  /* Sombras difusas en capas */
+  --mui-shadow-sm: 0 1px 2px rgba(11, 34, 57, 0.05), 0 1px 6px rgba(11, 34, 57, 0.05);
+  --mui-shadow: 0 2px 6px rgba(11, 34, 57, 0.06), 0 10px 24px rgba(11, 34, 57, 0.08);
+  --mui-shadow-lg: 0 8px 20px rgba(11, 34, 57, 0.1), 0 24px 56px rgba(11, 34, 57, 0.14);
+
+  /* Curva de animación base */
+  --mui-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,11 +50,12 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    background: #f0f2f5;
-    color: #333;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--mui-bg);
+    color: var(--mui-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.1px;
 }
 
 a {
@@ -27,48 +72,310 @@ input, textarea, select {
     font-family: inherit;
 }
 
-/* Scrollbar personalizada */
+/* ============================================
+   SCROLLBAR fina y discreta
+   ============================================ */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 4px;
+    background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-    border-radius: 4px;
+    background: rgba(15, 34, 58, 0.18);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
+    background: rgba(15, 34, 58, 0.32);
+    background-clip: content-box;
 }
 
-/* Animaciones */
+/* ============================================
+   ANIMACIONES (entrada suave de superficies)
+   ============================================ */
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInQuick {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .fade-in {
-    animation: fadeIn 0.3s ease-in-out;
+    animation: fadeIn 0.35s var(--mui-ease) both;
+}
+
+.fade-in-quick {
+    animation: fadeInQuick 0.22s var(--mui-ease) both;
 }
 
 /* Cards hover */
 .card-hover {
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.25s var(--mui-ease), box-shadow 0.25s var(--mui-ease);
 }
 
 .card-hover:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--mui-shadow);
+}
+
+/* ============================================
+   ANT DESIGN — afinado global Modern UI
+   ============================================ */
+
+/* --- Tarjetas: superficie limpia con sombra difusa --- */
+.ant-card {
+    border-radius: var(--mui-radius-lg) !important;
+    border: 1px solid var(--mui-border) !important;
+    box-shadow: var(--mui-shadow-sm) !important;
+    transition: box-shadow 0.25s var(--mui-ease) !important;
+}
+
+.ant-card .ant-card-head {
+    border-bottom: 1px solid var(--mui-border) !important;
+    min-height: 48px;
+}
+
+.ant-card .ant-card-head-title {
+    font-weight: 700 !important;
+    letter-spacing: 0.2px;
+}
+
+/* --- Modales: elevación real + animación de entrada --- */
+.ant-modal .ant-modal-content {
+    border-radius: var(--mui-radius-xl) !important;
+    box-shadow: var(--mui-shadow-lg) !important;
+    border: 1px solid var(--mui-border) !important;
+    animation: fadeInQuick 0.25s var(--mui-ease);
+}
+
+.ant-modal .ant-modal-header {
+    border-bottom: 1px solid var(--mui-border);
+    padding-bottom: 10px;
+}
+
+.ant-modal .ant-modal-title {
+    font-weight: 800 !important;
+    letter-spacing: 0.2px;
+}
+
+/* --- Drawer moderno --- */
+.ant-drawer .ant-drawer-content {
+    border-radius: var(--mui-radius-lg) 0 0 var(--mui-radius-lg);
+    box-shadow: var(--mui-shadow-lg);
+}
+
+/* --- Popovers / Popconfirm --- */
+.ant-popover .ant-popover-inner {
+    border-radius: var(--mui-radius) !important;
+    box-shadow: var(--mui-shadow) !important;
+    border: 1px solid var(--mui-border);
+}
+
+/* --- Inputs: contornos suaves y foco con acento --- */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select:not(.ant-select-customize-input) .ant-select-selector,
+.ant-input-number {
+    border-radius: var(--mui-radius-sm) !important;
+    transition: border-color 0.2s var(--mui-ease), box-shadow 0.2s var(--mui-ease) !important;
+}
+
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-select:not(.ant-select-customize-input):hover .ant-select-selector,
+.ant-input-number:hover {
+    border-color: var(--mui-primary) !important;
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper-focused,
+.ant-select-focused:not(.ant-select-customize-input) .ant-select-selector,
+.ant-input-number-focused {
+    border-color: var(--mui-primary) !important;
+    box-shadow: 0 0 0 3px var(--mui-primary-soft) !important;
+}
+
+/* --- Tabs modernos --- */
+.ant-tabs .ant-tabs-tab {
+    font-weight: 600 !important;
+    letter-spacing: 0.2px;
+    transition: color 0.2s var(--mui-ease) !important;
+}
+
+.ant-tabs .ant-tabs-tab:hover {
+    color: var(--mui-primary) !important;
+}
+
+/* --- Tags píldora --- */
+.ant-tag {
+    border-radius: 999px !important;
+    padding-inline: 10px !important;
+}
+
+.ant-badge .ant-badge-count {
+    box-shadow: 0 0 0 2px #fff;
+}
+
+/* ============================================
+   TABLAS Modern UI — filas compactas y uniformes
+   ============================================ */
+
+/* Compacta en todo el sistema: las filas de clientes dejan de ser más
+   altas que las de destinatarios (misma densidad de fila). */
+.ant-table-wrapper .ant-table {
+    background: transparent;
+    font-size: 13.5px;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td,
+.ant-table-wrapper .ant-table-thead > tr > th {
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+    background: var(--mui-surface-2) !important;
+    color: var(--mui-text-2) !important;
+    font-weight: 700 !important;
+    font-size: 12.5px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--mui-border-strong) !important;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td {
+    border-bottom: 1px solid var(--mui-border) !important;
+}
+
+/* Hover y filas seleccionadas con acento suave */
+.ant-table-wrapper .ant-table-tbody > tr:hover > td {
+    background: rgba(20, 98, 176, 0.045) !important;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row-selected > td {
+    background: var(--mui-primary-soft) !important;
+}
+
+/* Esquinas redondeadas del encabezado */
+.ant-table-wrapper .ant-table-container table > thead > tr:first-child th:first-child {
+    border-top-left-radius: var(--mui-radius);
+}
+.ant-table-wrapper .ant-table-container table > thead > tr:first-child th:last-child {
+    border-top-right-radius: var(--mui-radius);
+}
+
+/* Paginación moderna */
+.ant-pagination .ant-pagination-item {
+    border-radius: var(--mui-radius-sm) !important;
+    border-color: var(--mui-border) !important;
+}
+.ant-pagination .ant-pagination-item-active {
+    border-color: var(--mui-primary) !important;
+}
+.ant-pagination .ant-pagination-item-link {
+    border-radius: var(--mui-radius-sm) !important;
+}
+
+/* Botones: radios suaves y elevación al pasar el cursor */
+.ant-btn {
+    border-radius: var(--mui-radius-sm) !important;
+    font-weight: 600 !important;
+    transition: all 0.2s var(--mui-ease) !important;
+}
+
+.ant-btn-primary {
+    box-shadow: 0 2px 8px rgba(20, 98, 176, 0.25) !important;
+}
+
+.ant-btn-primary:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(20, 98, 176, 0.35) !important;
+}
+
+/* ============================================
+   NAVBAR FIJO (barra superior sticky con blur)
+   ============================================ */
+.app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* ============================================
+   PINES DEL MAPA DE DESTINATARIOS
+   Gota de color por módulo con pendientes:
+   ámbar = paquetes, turquesa = remesas, coral = combos.
+   Con varios módulos o SIN pendientes la gota va SIN color
+   (contorno neutro), igual que en la leyenda.
+   ============================================ */
+.pin-modulo {
+    background: transparent !important;
+    border: none;
+}
+
+.pin-modulo__gota {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    line-height: 1;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    color: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(11, 34, 57, 0.45);
+}
+
+.pin-modulo__gota > span {
+    transform: rotate(45deg); /* endereza el emoji dentro de la gota */
+}
+
+.pin-modulo--paquete .pin-modulo__gota { background: #F2A649; }
+.pin-modulo--remesa .pin-modulo__gota { background: #19B3A6; }
+.pin-modulo--combo .pin-modulo__gota { background: #FF6B57; }
+.pin-modulo--varios .pin-modulo__gota,
+.pin-modulo--sin .pin-modulo__gota {
+    /* Sin color: contorno neutro sobre gota blanca */
+    background: #fff;
+    color: #5b6b78;
+    border: 2px solid #8FA3B0;
+}
+
+.pin-modulo--sel .pin-modulo__gota {
+    border-color: #0B2239;
+    box-shadow: 0 0 0 4px rgba(25, 179, 166, 0.35), 0 3px 8px rgba(11, 34, 57, 0.5);
+}
+
+/* ============================================
+   IMPRESIÓN de etiquetas de bulto
+   ============================================ */
+@media print {
+    body:has(#etiqueta-bulto) * {
+        visibility: hidden;
+    }
+
+    body:has(#etiqueta-bulto) #etiqueta-bulto,
+    body:has(#etiqueta-bulto) #etiqueta-bulto * {
+        visibility: visible;
+    }
+
+    body:has(#etiqueta-bulto) #etiqueta-bulto {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
 }
