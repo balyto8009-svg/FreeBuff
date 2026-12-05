@@ -152,10 +152,11 @@ export async function vaciarCola(db, enviar, { limite = 50 } = {}) {
       continue;
     }
 
-    const mensaje = respuesta.datos?.error
-      || respuesta.datos?.detail
-      || JSON.stringify(respuesta.datos ?? {}).slice(0, 300)
-      || `HTTP ${respuesta.status}`;
+    const detalle = respuesta.datos?.error || respuesta.datos?.detail;
+    const sobrante = respuesta.datos && Object.keys(respuesta.datos).length
+      ? JSON.stringify(respuesta.datos).slice(0, 300)
+      : '';
+    const mensaje = detalle ? String(detalle) : (sobrante || `HTTP ${respuesta.status}`);
 
     if (respuesta.status >= 400 && respuesta.status < 500) {
       marcarError(db, accion.id, mensaje);

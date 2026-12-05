@@ -158,6 +158,12 @@ function crearVentana() {
 
   ventana.once('ready-to-show', () => ventana.show());
 
+  if (process.env.MIAMI_DEBUG === '1') {
+    ventana.webContents.on('console-message', (_e, nivel, mensaje) => {
+      console.log(`[renderer:${nivel}] ${mensaje}`);
+    });
+  }
+
   if (ES_PRUEBA) {
     ventana.webContents.once('did-finish-load', async () => {
       // Margen para que React monte y el primer render de datos termine.
