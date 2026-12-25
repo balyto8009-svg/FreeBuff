@@ -68,8 +68,6 @@ ipcMain.handle('app:info', () => ({
   demo: MODO_DEMO,
   userData: app.getPath('userData'),
   plataforma: process.platform,
-  // PowerSync se activa con estas dos variables (ver desktop/powersync/).
-  powersyncUrl: process.env.POWERSYNC_URL || '',
 }));
 
 ipcMain.handle('api:request', async (_evento, { method = 'GET', path: ruta, body } = {}) => {

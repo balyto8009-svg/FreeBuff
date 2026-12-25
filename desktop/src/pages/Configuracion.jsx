@@ -47,15 +47,13 @@ export function Configuracion() {
         <Panel titulo="Conexión con el servidor">
           <FilaEstado k="API" v={info?.apiUrl ?? '—'} />
           <FilaEstado k="Modo de datos" v={info?.demo ? 'Demo (sin servidor)' : 'Espejo local + Django'} />
-          <FilaEstado k="PowerSync" v={info?.powersyncUrl || 'no configurado'} />
           <FilaEstado k="Versión de la app" v={info?.version ?? '—'} />
           <FilaEstado k="Electron" v={info?.electron ?? '—'} />
           <FilaEstado k="Datos locales" v={info?.userData ?? '—'} />
           <div style={{ marginTop: 12 }}>
             <Aviso>
               La consola lee de su copia local y envía las escrituras a Django.
-              PowerSync se activa con credenciales (ver <b>desktop/powersync/README.md</b>);
-              sin ellas, la sincronización la hace el motor local cada minuto.
+              El motor local sincroniza cada minuto y en cuanto vuelve la conexión.
             </Aviso>
           </div>
         </Panel>

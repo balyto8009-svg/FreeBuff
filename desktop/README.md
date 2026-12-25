@@ -8,7 +8,7 @@ bultos, remesas y combos, y encola las escrituras hasta que vuelve la conexión.
 - [Arquitectura](#arquitectura)
 - [Qué hace cada pantalla](#qué-hace-cada-pantalla)
 - [Trabajo sin conexión](#trabajo-sin-conexión)
-- [PowerSync](#powersync)
+- [Límites y cuándo revisar el motor](#límites-y-cuándo-revisar-el-motor)
 - [Pruebas y verificación](#pruebas-y-verificación)
 - [Empaquetado](#empaquetado)
 
@@ -68,8 +68,6 @@ desktop/
 │   ├── pages/       Dashboard, Paquetes, Clientes, Destinatarios, Holguin,
 │   │                Remesas, Combos, Reportes, Configuracion, Login
 │   └── state/       store.jsx (sesión, sincronización, cola, avisos)
-├── powersync/       sync rules + estado de la integración
-├── sql/             preparación de Supabase (rol + publicación)
 └── tests/           pruebas del núcleo de datos (vitest)
 ```
 
@@ -99,18 +97,23 @@ desktop/
 4. Errores 4xx quedan como `error` visibles en Configuración (con botón para
    descartar); los fallos de red se reintentan sin perder nada.
 
-## PowerSync
+## Límites y cuándo revisar el motor
 
-La integración está preparada pero **no activada**: requiere una instancia de
-PowerSync Cloud y credenciales. Ver `powersync/README.md` y
-`sql/supabase_setup.sql`. Sin ellas, el motor local descrito arriba cumple la
-misma promesa (offline + actualización automática).
+Hay un solo motor de sincronización: espejo local + cola. Se descartó añadir
+PowerSync porque tampoco resuelve las escrituras (las reglas viven en Django),
+obligaría a mantener la cola igual y sumaría un servicio más que configurar.
+
+Límite conocido: la instantánea es completa, no incremental. Con decenas o
+cientos de filas sobra. Si algún día hay miles de filas, varios equipos
+sincronizando a la vez o se necesita tiempo real entre Miami y Holguín, toca
+revisarlo: primero un cursor de cambios (`fecha_actualizacion`) y, solo si no
+basta, un servicio de replicación como PowerSync.
 
 ## Pruebas y verificación
 
 ```bash
 cd desktop
-npm test        # 12+ pruebas del esquema, la instantánea y la cola
+npm test        # 11 pruebas del esquema, la instantánea y la cola
 npm run build   # compila el renderer
 npm start       # app real contra el backend
 npm run screenshot   # captura la UI en modo demo

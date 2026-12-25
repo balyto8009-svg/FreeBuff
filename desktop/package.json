@@ -2,7 +2,7 @@
   "name": "miami305-desktop",
   "private": true,
   "version": "1.0.0",
-  "description": "Miami305 · Consola de operaciones de escritorio (Electron + SQLite local + PowerSync)",
+  "description": "Miami305 · Consola de operaciones de escritorio (Electron + SQLite local)",
   "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
