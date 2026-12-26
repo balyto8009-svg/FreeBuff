@@ -125,8 +125,48 @@ Backend:
 venv/Scripts/python.exe manage.py test tests.test_desktop_snapshot
 ```
 
-## Empaquetado
+## Empaquetado (instalador de Windows)
 
-Para generar un instalador Windows hace falta añadir `electron-builder` (o
-`electron-forge`) y firmar el binario. No está incluido todavía: hoy la app se
-ejecuta con `npm start` desde el proyecto.
+Requisitos: Windows x64, Node 20+ y `npm install` hecho en `desktop/`.
+
+```bash
+cd desktop
+npm run pack    # carpeta ejecutable, sin instalador → release/win-unpacked/
+npm run dist    # instalador NSIS → release/Miami305-Consola-1.0.0-setup.exe
+```
+
+- `npm run pack` sirve para probar rápido y no descarga las herramientas de
+  NSIS. La app queda en `release/win-unpacked/Miami305 Consola.exe`.
+- `npm run dist` genera el instalador: permite elegir carpeta, crea accesos
+  directos en escritorio e inicio, y no borra los datos locales al desinstalar.
+- La configuración vive en `desktop/electron-builder.yml`. El icono se genera
+  con `venv/Scripts/python.exe desktop/scripts/make_icon.py` (Pillow).
+- `release/` no se sube a git.
+
+### Probar el paquete
+
+```bash
+"release/win-unpacked/Miami305 Consola.exe" --demo        # datos de ejemplo, sin servidor
+"release/win-unpacked/Miami305 Consola.exe" --screenshot  # captura en %TEMP%/miami305-screenshot.png y cierra
+```
+
+La primera vez que se empaqueta, electron-builder descarga NSIS y las
+herramientas de firma a su caché: necesita internet.
+
+### Apuntar la app instalada a tu servidor
+
+El ejecutable usa `http://127.0.0.1:8000` por defecto. Para cambiarlo sin
+recompilar, crea `%APPDATA%/Miami305/config.json`:
+
+```json
+{ "apiUrl": "https://tu-backend-en-render.onrender.com" }
+```
+
+También vale la variable de entorno `MIAMI_API_URL` (tiene prioridad).
+
+### Firma de código
+
+El binario no va firmado. Windows mostrará el aviso de SmartScreen
+("Windows protegió tu PC") hasta que se firme con un certificado de código.
+Es opcional para uso interno; si se compra el certificado, se añade en
+`electron-builder.yml` con las variables `CSC_LINK` y `CSC_KEY_PASSWORD`.

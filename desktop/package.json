@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Miami305 · Consola de operaciones de escritorio (Electron + SQLite local)",
+  "author": "Miami305",
   "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
@@ -10,7 +11,9 @@
     "build": "vite build",
     "start": "npm run build && electron .",
     "test": "vitest run",
-    "screenshot": "npm run build && electron . --screenshot --demo"
+    "screenshot": "npm run build && electron . --screenshot --demo",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder --win nsis"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -20,6 +23,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
     "vite": "^5.4.11",
     "vitest": "^2.1.8"
   }

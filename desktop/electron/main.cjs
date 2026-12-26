@@ -11,11 +11,32 @@
 const { app, BrowserWindow, ipcMain, session, shell } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs/promises');
+const fsSync = require('node:fs');
 
 const ES_PRUEBA = process.argv.includes('--screenshot');
 const MODO_DEMO = process.argv.includes('--demo') || process.env.MIAMI_DEMO === '1';
-const API_URL = (process.env.MIAMI_API_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
 const DEV_URL = process.env.MIAMI_DEV_URL || '';
+
+/**
+ * URL del backend. Orden: variable de entorno > config.json en userData >
+ * localhost. El config.json permite apuntar la app instalada a otro servidor
+ * sin tocar el ejecutable:
+ *   %APPDATA%/Miami305/config.json  →  { "apiUrl": "https://mi-servidor" }
+ */
+let urlApi = null;
+function apiUrl() {
+  if (urlApi) return urlApi;
+  let config = {};
+  try {
+    config = JSON.parse(
+      fsSync.readFileSync(path.join(app.getPath('userData'), 'config.json'), 'utf8')
+    );
+  } catch {
+    /* sin config.json: se usan los valores por defecto */
+  }
+  urlApi = (process.env.MIAMI_API_URL || config.apiUrl || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+  return urlApi;
+}
 
 app.setName('Miami305');
 
@@ -31,22 +52,23 @@ async function rutaDb() {
 /** Cabeceras que satisfacen el control CSRF de Django para un cliente nativo. */
 async function cabecerasBase() {
   const ses = session.defaultSession;
-  const cookies = await ses.cookies.get({ url: API_URL });
+  const base = apiUrl();
+  const cookies = await ses.cookies.get({ url: base });
   const csrf = cookies.find((c) => c.name === 'csrftoken');
   const headers = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
     // Django comprueba Origin/Referer en peticiones no seguras: declaramos el
     // propio backend (debe estar en DJANGO_CSRF_TRUSTED_ORIGINS).
-    Origin: API_URL,
-    Referer: `${API_URL}/`,
+    Origin: base,
+    Referer: `${base}/`,
   };
   if (csrf) headers['X-CSRFToken'] = csrf.value;
   return headers;
 }
 
 async function pedir(metodo, ruta, cuerpo) {
-  const url = `${API_URL}${ruta}`;
+  const url = `${apiUrl()}${ruta}`;
   const opciones = { method: metodo, headers: await cabecerasBase(), credentials: 'include' };
   if (cuerpo !== undefined && cuerpo !== null) opciones.body = JSON.stringify(cuerpo);
 
@@ -64,8 +86,9 @@ async function pedir(metodo, ruta, cuerpo) {
 ipcMain.handle('app:info', () => ({
   version: app.getVersion(),
   electron: process.versions.electron,
-  apiUrl: API_URL,
+  apiUrl: apiUrl(),
   demo: MODO_DEMO,
+  empaquetada: app.isPackaged,
   userData: app.getPath('userData'),
   plataforma: process.platform,
 }));
@@ -167,7 +190,10 @@ function crearVentana() {
       // Margen para que React monte y el primer render de datos termine.
       await new Promise((r) => setTimeout(r, 3500));
       const imagen = await ventana.webContents.capturePage();
-      const salida = path.join(__dirname, '..', 'screenshot.png');
+      // Dentro del paquete asar no se puede escribir: la captura va a temp.
+      const salida = app.isPackaged
+        ? path.join(app.getPath('temp'), 'miami305-screenshot.png')
+        : path.join(__dirname, '..', 'screenshot.png');
       await fs.writeFile(salida, imagen.toPNG());
       console.log(`Captura guardada en ${salida}`);
       app.quit();

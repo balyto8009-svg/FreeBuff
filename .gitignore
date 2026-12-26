@@ -35,6 +35,10 @@ build/
 # ===================== APP DE ESCRITORIO =====================
 desktop/.env.desktop
 desktop/screenshot.png
+desktop/release/
+# iconos de electron-builder (la regla build/ de arriba los ignoraría)
+!desktop/build/
+!desktop/build/**
 
 # ===================== IDE / SISTEMA OPERATIVO =====================
 .idea/

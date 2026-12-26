@@ -1,0 +1,46 @@
+# Configuración de electron-builder para la consola Miami305 (Windows x64).
+#
+#   npm run pack   → carpeta ejecutable sin instalador (release/win-unpacked)
+#   npm run dist   → instalador NSIS (release/Miami305-Consola-<versión>-setup.exe)
+#
+# La app no firma el binario: Windows mostrará el aviso de SmartScreen hasta
+# que se firme con un certificado de código (ver README, sección Empaquetado).
+
+appId: com.miami305.consola
+productName: Miami305 Consola
+copyright: Copyright © 2026 Miami305
+
+directories:
+  output: release
+  buildResources: build
+
+# Solo entra lo necesario: el renderer compilado, el proceso principal y el
+# package.json. node_modules se resuelve solo con las dependencias de runtime
+# (react, react-dom, sql.js).
+files:
+  - dist/**
+  - electron/**
+  - package.json
+  - "!**/*.map"
+  - "!**/*.log"
+
+asar: true
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: Miami305-Consola-${version}-setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Miami305 Consola
+  uninstallDisplayName: Miami305 Consola
+  # No borra los datos locales (copia SQLite y cola pendiente) al desinstalar.
+  deleteAppDataOnUninstall: false
